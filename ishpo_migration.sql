@@ -1,0 +1,3723 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict XVkdWjIhrNfV4WkRO17mG2JpVKfcf19lEFBOvzsZiwpe5RjHssyd9F8Rpdg9sYK
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+ALTER TABLE ONLY public.workoutitems DROP CONSTRAINT workoutitems_workout_day_id_fkey;
+ALTER TABLE ONLY public.workoutdays DROP CONSTRAINT workoutdays_program_id_fkey;
+ALTER TABLE ONLY public.workoutdays DROP CONSTRAINT workoutdays_organization_id_fkey;
+ALTER TABLE ONLY public.wellness_logs DROP CONSTRAINT wellness_logs_organization_id_fkey;
+ALTER TABLE ONLY public.wellness_logs DROP CONSTRAINT wellness_logs_athlete_id_fkey;
+ALTER TABLE ONLY public.waitlist DROP CONSTRAINT waitlist_therapist_id_fkey;
+ALTER TABLE ONLY public.waitlist DROP CONSTRAINT waitlist_service_id_fkey;
+ALTER TABLE ONLY public.waitlist DROP CONSTRAINT waitlist_organization_id_fkey;
+ALTER TABLE ONLY public.waitlist DROP CONSTRAINT waitlist_client_id_fkey;
+ALTER TABLE ONLY public.uhidsequences DROP CONSTRAINT uhidsequences_organization_id_fkey;
+ALTER TABLE ONLY public.trainingprograms DROP CONSTRAINT trainingprograms_scientist_id_fkey;
+ALTER TABLE ONLY public.trainingprograms DROP CONSTRAINT trainingprograms_organization_id_fkey;
+ALTER TABLE ONLY public.subscriptions DROP CONSTRAINT subscriptions_package_id_fkey;
+ALTER TABLE ONLY public.subscriptions DROP CONSTRAINT subscriptions_organization_id_fkey;
+ALTER TABLE ONLY public.subscriptions DROP CONSTRAINT subscriptions_client_id_fkey;
+ALTER TABLE ONLY public.subscription_logs DROP CONSTRAINT subscription_logs_subscription_id_fkey;
+ALTER TABLE ONLY public.subscription_logs DROP CONSTRAINT subscription_logs_organization_id_fkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_therapist_id_fkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_service_id_fkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_scientist_id_fkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_organization_id_fkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_entitlement_id_fkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_created_by_fkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_client_id_fkey;
+ALTER TABLE ONLY public.services DROP CONSTRAINT services_organization_id_fkey;
+ALTER TABLE ONLY public.scientific_resources DROP CONSTRAINT scientific_resources_organization_id_fkey;
+ALTER TABLE ONLY public.scientific_resources DROP CONSTRAINT scientific_resources_created_by_fkey;
+ALTER TABLE ONLY public.scientific_resources DROP CONSTRAINT scientific_resources_athlete_id_fkey;
+ALTER TABLE ONLY public.report_templates DROP CONSTRAINT report_templates_organization_id_fkey;
+ALTER TABLE ONLY public.report_templates DROP CONSTRAINT report_templates_created_by_fkey;
+ALTER TABLE ONLY public.rehab_progress DROP CONSTRAINT rehab_progress_recorded_by_fkey;
+ALTER TABLE ONLY public.rehab_progress DROP CONSTRAINT rehab_progress_injury_id_fkey;
+ALTER TABLE ONLY public.refunds DROP CONSTRAINT refunds_organization_id_fkey;
+ALTER TABLE ONLY public.refunds DROP CONSTRAINT refunds_client_id_fkey;
+ALTER TABLE ONLY public.refunds DROP CONSTRAINT refunds_bill_id_fkey;
+ALTER TABLE ONLY public.referralsources DROP CONSTRAINT referralsources_organization_id_fkey;
+ALTER TABLE ONLY public.questionnaires DROP CONSTRAINT questionnaires_organization_id_fkey;
+ALTER TABLE ONLY public.questionnaires DROP CONSTRAINT questionnaires_created_by_fkey;
+ALTER TABLE ONLY public.program_assignments DROP CONSTRAINT program_assignments_program_id_fkey;
+ALTER TABLE ONLY public.program_assignments DROP CONSTRAINT program_assignments_athlete_id_fkey;
+ALTER TABLE ONLY public.profiles DROP CONSTRAINT profiles_organization_id_fkey;
+ALTER TABLE ONLY public.profiles DROP CONSTRAINT profiles_id_fkey;
+ALTER TABLE ONLY public.physiosessiondetails DROP CONSTRAINT physiosessiondetails_session_id_fkey;
+ALTER TABLE ONLY public.performance_assessments DROP CONSTRAINT performance_assessments_recorded_by_fkey;
+ALTER TABLE ONLY public.performance_assessments DROP CONSTRAINT performance_assessments_organization_id_fkey;
+ALTER TABLE ONLY public.performance_assessments DROP CONSTRAINT performance_assessments_athlete_id_fkey;
+ALTER TABLE ONLY public.packageservices DROP CONSTRAINT packageservices_service_id_fkey;
+ALTER TABLE ONLY public.packageservices DROP CONSTRAINT packageservices_package_id_fkey;
+ALTER TABLE ONLY public.packages DROP CONSTRAINT packages_organization_id_fkey;
+ALTER TABLE ONLY public.notifications DROP CONSTRAINT notifications_organization_id_fkey;
+ALTER TABLE ONLY public.notifications DROP CONSTRAINT notifications_created_by_fkey;
+ALTER TABLE ONLY public.notification_reads DROP CONSTRAINT notification_reads_user_id_fkey;
+ALTER TABLE ONLY public.notification_reads DROP CONSTRAINT notification_reads_notification_id_fkey;
+ALTER TABLE ONLY public.max_pr_records DROP CONSTRAINT max_pr_records_exercise_id_fkey;
+ALTER TABLE ONLY public.max_pr_records DROP CONSTRAINT max_pr_records_athlete_id_fkey;
+ALTER TABLE ONLY public.locations DROP CONSTRAINT locations_organization_id_fkey;
+ALTER TABLE ONLY public.liftitems DROP CONSTRAINT liftitems_workout_item_id_fkey;
+ALTER TABLE ONLY public.liftitems DROP CONSTRAINT liftitems_exercise_id_fkey;
+ALTER TABLE ONLY public.injury_master_data DROP CONSTRAINT injury_master_data_organization_id_fkey;
+ALTER TABLE ONLY public.injuries DROP CONSTRAINT injuries_organization_id_fkey;
+ALTER TABLE ONLY public.injuries DROP CONSTRAINT injuries_client_id_fkey;
+ALTER TABLE ONLY public.hrleaves DROP CONSTRAINT hrleaves_organization_id_fkey;
+ALTER TABLE ONLY public.hrleaves DROP CONSTRAINT hrleaves_employee_id_fkey;
+ALTER TABLE ONLY public.hrleaves DROP CONSTRAINT hrleaves_approved_by_fkey;
+ALTER TABLE ONLY public.hrattendancelogs DROP CONSTRAINT hrattendancelogs_profile_id_fkey;
+ALTER TABLE ONLY public.hrattendancelogs DROP CONSTRAINT hrattendancelogs_organization_id_fkey;
+ALTER TABLE ONLY public.hr_jobs DROP CONSTRAINT hr_jobs_organization_id_fkey;
+ALTER TABLE ONLY public.hr_employees DROP CONSTRAINT hr_employees_profile_id_fkey;
+ALTER TABLE ONLY public.hr_employees DROP CONSTRAINT hr_employees_organization_id_fkey;
+ALTER TABLE ONLY public.hr_employees DROP CONSTRAINT hr_employees_job_id_fkey;
+ALTER TABLE ONLY public.group_attendance DROP CONSTRAINT group_attendance_session_id_fkey;
+ALTER TABLE ONLY public.group_attendance DROP CONSTRAINT group_attendance_client_id_fkey;
+ALTER TABLE ONLY public.form_responses DROP CONSTRAINT form_responses_specialist_id_fkey;
+ALTER TABLE ONLY public.form_responses DROP CONSTRAINT form_responses_organization_id_fkey;
+ALTER TABLE ONLY public.form_responses DROP CONSTRAINT form_responses_client_id_fkey;
+ALTER TABLE ONLY public.form_responses DROP CONSTRAINT form_responses_bulk_assignment_id_fkey;
+ALTER TABLE ONLY public.exercises DROP CONSTRAINT exercises_organization_id_fkey;
+ALTER TABLE ONLY public.enquiryinteractions DROP CONSTRAINT enquiryinteractions_enquiry_id_fkey;
+ALTER TABLE ONLY public.enquiryinteractions DROP CONSTRAINT enquiryinteractions_created_by_fkey;
+ALTER TABLE ONLY public.enquiries DROP CONSTRAINT enquiries_organization_id_fkey;
+ALTER TABLE ONLY public.enquiries DROP CONSTRAINT enquiries_linked_client_id_fkey;
+ALTER TABLE ONLY public.emergency_alerts DROP CONSTRAINT emergency_alerts_staff_id_fkey;
+ALTER TABLE ONLY public.emergency_alerts DROP CONSTRAINT emergency_alerts_organization_id_fkey;
+ALTER TABLE ONLY public.consultantavailability DROP CONSTRAINT consultantavailability_organization_id_fkey;
+ALTER TABLE ONLY public.consultantavailability DROP CONSTRAINT consultantavailability_consultant_id_fkey;
+ALTER TABLE ONLY public.consultant_services DROP CONSTRAINT consultant_services_service_id_fkey;
+ALTER TABLE ONLY public.consultant_services DROP CONSTRAINT consultant_services_organization_id_fkey;
+ALTER TABLE ONLY public.consultant_services DROP CONSTRAINT consultant_services_consultant_id_fkey;
+ALTER TABLE ONLY public.clients DROP CONSTRAINT clients_profile_id_fkey;
+ALTER TABLE ONLY public.clients DROP CONSTRAINT clients_organization_id_fkey;
+ALTER TABLE ONLY public.clients DROP CONSTRAINT clients_location_id_fkey;
+ALTER TABLE ONLY public.clients DROP CONSTRAINT clients_created_by_fkey;
+ALTER TABLE ONLY public.clients DROP CONSTRAINT clients_assigned_consultant_id_fkey;
+ALTER TABLE ONLY public.clientorganizations DROP CONSTRAINT clientorganizations_organization_id_fkey;
+ALTER TABLE ONLY public.cliententitlements DROP CONSTRAINT cliententitlements_service_id_fkey;
+ALTER TABLE ONLY public.cliententitlements DROP CONSTRAINT cliententitlements_package_id_fkey;
+ALTER TABLE ONLY public.cliententitlements DROP CONSTRAINT cliententitlements_organization_id_fkey;
+ALTER TABLE ONLY public.cliententitlements DROP CONSTRAINT cliententitlements_client_id_fkey;
+ALTER TABLE ONLY public.clientdocuments DROP CONSTRAINT clientdocuments_uploaded_by_fkey;
+ALTER TABLE ONLY public.clientdocuments DROP CONSTRAINT clientdocuments_organization_id_fkey;
+ALTER TABLE ONLY public.clientdocuments DROP CONSTRAINT clientdocuments_client_id_fkey;
+ALTER TABLE ONLY public.clientadminnotes DROP CONSTRAINT clientadminnotes_updated_by_fkey;
+ALTER TABLE ONLY public.clientadminnotes DROP CONSTRAINT clientadminnotes_client_id_fkey;
+ALTER TABLE ONLY public.client_groups DROP CONSTRAINT client_groups_organization_id_fkey;
+ALTER TABLE ONLY public.client_groups DROP CONSTRAINT client_groups_created_by_fkey;
+ALTER TABLE ONLY public.client_group_members DROP CONSTRAINT client_group_members_group_id_fkey;
+ALTER TABLE ONLY public.client_group_members DROP CONSTRAINT client_group_members_client_id_fkey;
+ALTER TABLE ONLY public.client_group_members DROP CONSTRAINT client_group_members_added_by_fkey;
+ALTER TABLE ONLY public.bulk_assignments DROP CONSTRAINT bulk_assignments_specialist_id_fkey;
+ALTER TABLE ONLY public.bulk_assignments DROP CONSTRAINT bulk_assignments_organization_id_fkey;
+ALTER TABLE ONLY public.bills DROP CONSTRAINT bills_subscription_id_fkey;
+ALTER TABLE ONLY public.bills DROP CONSTRAINT bills_organization_id_fkey;
+ALTER TABLE ONLY public.bills DROP CONSTRAINT bills_client_id_fkey;
+ALTER TABLE ONLY public.bills DROP CONSTRAINT bills_billed_by_id_fkey;
+ALTER TABLE ONLY public.billpayments DROP CONSTRAINT billpayments_organization_id_fkey;
+ALTER TABLE ONLY public.billpayments DROP CONSTRAINT billpayments_client_id_fkey;
+ALTER TABLE ONLY public.billpayments DROP CONSTRAINT billpayments_bill_id_fkey;
+ALTER TABLE ONLY public.billitems DROP CONSTRAINT billitems_organization_id_fkey;
+ALTER TABLE ONLY public.billitems DROP CONSTRAINT billitems_bill_id_fkey;
+ALTER TABLE ONLY public.availabilityexceptions DROP CONSTRAINT availabilityexceptions_organization_id_fkey;
+ALTER TABLE ONLY public.availabilityexceptions DROP CONSTRAINT availabilityexceptions_consultant_id_fkey;
+ALTER TABLE ONLY public.authsessions DROP CONSTRAINT authsessions_user_id_fkey;
+ALTER TABLE ONLY public.athlete_workout_completions DROP CONSTRAINT athlete_workout_completions_workout_day_id_fkey;
+ALTER TABLE ONLY public.athlete_workout_completions DROP CONSTRAINT athlete_workout_completions_organization_id_fkey;
+ALTER TABLE ONLY public.athlete_workout_completions DROP CONSTRAINT athlete_workout_completions_athlete_id_fkey;
+ALTER TABLE ONLY public.athlete_item_logs DROP CONSTRAINT athlete_item_logs_workout_item_id_fkey;
+ALTER TABLE ONLY public.athlete_item_logs DROP CONSTRAINT athlete_item_logs_organization_id_fkey;
+ALTER TABLE ONLY public.athlete_item_logs DROP CONSTRAINT athlete_item_logs_athlete_id_fkey;
+ALTER TABLE ONLY public.workoutitems DROP CONSTRAINT workoutitems_pkey;
+ALTER TABLE ONLY public.workoutdays DROP CONSTRAINT workoutdays_pkey;
+ALTER TABLE ONLY public.wellness_logs DROP CONSTRAINT wellness_logs_pkey;
+ALTER TABLE ONLY public.waitlist DROP CONSTRAINT waitlist_pkey;
+ALTER TABLE ONLY public.users DROP CONSTRAINT users_pkey;
+ALTER TABLE ONLY public.users DROP CONSTRAINT users_email_key;
+ALTER TABLE ONLY public.uhidsequences DROP CONSTRAINT uhidsequences_pkey;
+ALTER TABLE ONLY public.uhidsequences DROP CONSTRAINT uhidsequences_organization_id_year_month_key;
+ALTER TABLE ONLY public.trainingprograms DROP CONSTRAINT trainingprograms_pkey;
+ALTER TABLE ONLY public.subscriptions DROP CONSTRAINT subscriptions_pkey;
+ALTER TABLE ONLY public.subscription_logs DROP CONSTRAINT subscription_logs_pkey;
+ALTER TABLE ONLY public.sessions DROP CONSTRAINT sessions_pkey;
+ALTER TABLE ONLY public.services DROP CONSTRAINT services_pkey;
+ALTER TABLE ONLY public.scientific_resources DROP CONSTRAINT scientific_resources_pkey;
+ALTER TABLE ONLY public.report_templates DROP CONSTRAINT report_templates_pkey;
+ALTER TABLE ONLY public.rehab_progress DROP CONSTRAINT rehab_progress_pkey;
+ALTER TABLE ONLY public.refunds DROP CONSTRAINT refunds_pkey;
+ALTER TABLE ONLY public.referralsources DROP CONSTRAINT referralsources_pkey;
+ALTER TABLE ONLY public.referralsources DROP CONSTRAINT referralsources_organization_id_name_key;
+ALTER TABLE ONLY public.questionnaires DROP CONSTRAINT questionnaires_pkey;
+ALTER TABLE ONLY public.program_assignments DROP CONSTRAINT program_assignments_pkey;
+ALTER TABLE ONLY public.profiles DROP CONSTRAINT profiles_pkey;
+ALTER TABLE ONLY public.physiosessiondetails DROP CONSTRAINT physiosessiondetails_session_id_key;
+ALTER TABLE ONLY public.physiosessiondetails DROP CONSTRAINT physiosessiondetails_pkey;
+ALTER TABLE ONLY public.performance_assessments DROP CONSTRAINT performance_assessments_pkey;
+ALTER TABLE ONLY public.packageservices DROP CONSTRAINT packageservices_pkey;
+ALTER TABLE ONLY public.packages DROP CONSTRAINT packages_pkey;
+ALTER TABLE ONLY public.packages DROP CONSTRAINT packages_organization_id_name_key;
+ALTER TABLE ONLY public.organizations DROP CONSTRAINT organizations_pkey;
+ALTER TABLE ONLY public.notifications DROP CONSTRAINT notifications_pkey;
+ALTER TABLE ONLY public.notification_reads DROP CONSTRAINT notification_reads_pkey;
+ALTER TABLE ONLY public.max_pr_records DROP CONSTRAINT max_pr_records_pkey;
+ALTER TABLE ONLY public.locations DROP CONSTRAINT locations_pkey;
+ALTER TABLE ONLY public.liftitems DROP CONSTRAINT liftitems_pkey;
+ALTER TABLE ONLY public.injury_master_data DROP CONSTRAINT injury_master_data_pkey;
+ALTER TABLE ONLY public.injury_master_data DROP CONSTRAINT injury_master_data_organization_id_region_injury_type_diagn_key;
+ALTER TABLE ONLY public.injuries DROP CONSTRAINT injuries_pkey;
+ALTER TABLE ONLY public.hrleaves DROP CONSTRAINT hrleaves_pkey;
+ALTER TABLE ONLY public.hrattendancelogs DROP CONSTRAINT hrattendancelogs_pkey;
+ALTER TABLE ONLY public.hr_jobs DROP CONSTRAINT hr_jobs_pkey;
+ALTER TABLE ONLY public.hr_employees DROP CONSTRAINT hr_employees_profile_id_key;
+ALTER TABLE ONLY public.hr_employees DROP CONSTRAINT hr_employees_pkey;
+ALTER TABLE ONLY public.group_attendance DROP CONSTRAINT group_attendance_session_id_client_id_key;
+ALTER TABLE ONLY public.group_attendance DROP CONSTRAINT group_attendance_pkey;
+ALTER TABLE ONLY public.form_responses DROP CONSTRAINT form_responses_pkey;
+ALTER TABLE ONLY public.exercises DROP CONSTRAINT exercises_pkey;
+ALTER TABLE ONLY public.exercises DROP CONSTRAINT exercises_organization_id_name_key;
+ALTER TABLE ONLY public.enquiryinteractions DROP CONSTRAINT enquiryinteractions_pkey;
+ALTER TABLE ONLY public.enquiries DROP CONSTRAINT enquiries_pkey;
+ALTER TABLE ONLY public.emergency_alerts DROP CONSTRAINT emergency_alerts_pkey;
+ALTER TABLE ONLY public.consultantavailability DROP CONSTRAINT consultantavailability_pkey;
+ALTER TABLE ONLY public.consultantavailability DROP CONSTRAINT consultantavailability_consultant_id_day_of_week_key;
+ALTER TABLE ONLY public.consultant_services DROP CONSTRAINT consultant_services_pkey;
+ALTER TABLE ONLY public.clients DROP CONSTRAINT clients_uhid_key;
+ALTER TABLE ONLY public.clients DROP CONSTRAINT clients_pkey;
+ALTER TABLE ONLY public.clientorganizations DROP CONSTRAINT clientorganizations_pkey;
+ALTER TABLE ONLY public.clientorganizations DROP CONSTRAINT clientorganizations_organization_id_name_key;
+ALTER TABLE ONLY public.cliententitlements DROP CONSTRAINT cliententitlements_pkey;
+ALTER TABLE ONLY public.clientdocuments DROP CONSTRAINT clientdocuments_pkey;
+ALTER TABLE ONLY public.clientadminnotes DROP CONSTRAINT clientadminnotes_pkey;
+ALTER TABLE ONLY public.client_groups DROP CONSTRAINT client_groups_pkey;
+ALTER TABLE ONLY public.client_groups DROP CONSTRAINT client_groups_organization_id_name_key;
+ALTER TABLE ONLY public.client_group_members DROP CONSTRAINT client_group_members_pkey;
+ALTER TABLE ONLY public.bulk_assignments DROP CONSTRAINT bulk_assignments_pkey;
+ALTER TABLE ONLY public.bills DROP CONSTRAINT bills_pkey;
+ALTER TABLE ONLY public.billpayments DROP CONSTRAINT billpayments_pkey;
+ALTER TABLE ONLY public.billitems DROP CONSTRAINT billitems_pkey;
+ALTER TABLE ONLY public.availabilityexceptions DROP CONSTRAINT availabilityexceptions_pkey;
+ALTER TABLE ONLY public.authsessions DROP CONSTRAINT authsessions_pkey;
+ALTER TABLE ONLY public.athlete_workout_completions DROP CONSTRAINT athlete_workout_completions_pkey;
+ALTER TABLE ONLY public.athlete_item_logs DROP CONSTRAINT athlete_item_logs_pkey;
+DROP TABLE public.workoutitems;
+DROP TABLE public.workoutdays;
+DROP TABLE public.wellness_logs;
+DROP TABLE public.waitlist;
+DROP TABLE public.users;
+DROP TABLE public.uhidsequences;
+DROP TABLE public.trainingprograms;
+DROP TABLE public.subscriptions;
+DROP TABLE public.subscription_logs;
+DROP VIEW public.sessiontypes;
+DROP TABLE public.sessions;
+DROP TABLE public.services;
+DROP VIEW public.servicepackages;
+DROP TABLE public.scientific_resources;
+DROP TABLE public.report_templates;
+DROP TABLE public.rehab_progress;
+DROP TABLE public.refunds;
+DROP TABLE public.referralsources;
+DROP TABLE public.questionnaires;
+DROP TABLE public.program_assignments;
+DROP TABLE public.profiles;
+DROP TABLE public.physiosessiondetails;
+DROP TABLE public.performance_assessments;
+DROP TABLE public.packageservices;
+DROP TABLE public.packages;
+DROP TABLE public.organizations;
+DROP TABLE public.notifications;
+DROP TABLE public.notification_reads;
+DROP TABLE public.max_pr_records;
+DROP TABLE public.locations;
+DROP TABLE public.liftitems;
+DROP TABLE public.injury_master_data;
+DROP TABLE public.injuries;
+DROP TABLE public.hrleaves;
+DROP TABLE public.hrattendancelogs;
+DROP TABLE public.hr_jobs;
+DROP TABLE public.hr_employees;
+DROP TABLE public.group_attendance;
+DROP TABLE public.form_responses;
+DROP TABLE public.exercises;
+DROP TABLE public.enquiryinteractions;
+DROP TABLE public.enquiries;
+DROP TABLE public.emergency_alerts;
+DROP TABLE public.consultantavailability;
+DROP TABLE public.consultant_services;
+DROP TABLE public.clients;
+DROP TABLE public.clientorganizations;
+DROP TABLE public.cliententitlements;
+DROP TABLE public.clientdocuments;
+DROP TABLE public.clientadminnotes;
+DROP TABLE public.client_groups;
+DROP TABLE public.client_group_members;
+DROP TABLE public.bulk_assignments;
+DROP TABLE public.bills;
+DROP TABLE public.billpayments;
+DROP TABLE public.billitems;
+DROP TABLE public.availabilityexceptions;
+DROP TABLE public.authsessions;
+DROP TABLE public.athlete_workout_completions;
+DROP TABLE public.athlete_item_logs;
+DROP FUNCTION public.generate_uhid_func(p_organization_id uuid);
+--
+-- Name: generate_uhid_func(uuid); Type: FUNCTION; Schema: public; Owner: skavuturi
+--
+
+CREATE FUNCTION public.generate_uhid_func(p_organization_id uuid) RETURNS text
+    LANGUAGE plpgsql
+    AS $$
+      DECLARE
+        v_month TEXT;
+        v_year TEXT;
+        v_year_month TEXT;
+        v_serial INT;
+        v_prefix TEXT;
+        v_uhid TEXT;
+      BEGIN
+        v_month := LPAD(EXTRACT(MONTH FROM now())::TEXT, 2, '0');
+        v_year := LPAD((EXTRACT(YEAR FROM now())::INT % 100)::TEXT, 2, '0');
+        v_year_month := v_month || v_year;
+
+        SELECT COALESCE(uhid_prefix, 'CSH') INTO v_prefix FROM organizations WHERE id = p_organization_id;
+
+        INSERT INTO uhidsequences (organization_id, year_month, last_serial)
+        VALUES (p_organization_id, v_year_month, 1)
+        ON CONFLICT (organization_id, year_month)
+        DO UPDATE SET last_serial = uhidsequences.last_serial + 1
+        RETURNING last_serial INTO v_serial;
+
+        v_uhid := v_prefix || v_year_month || LPAD(v_serial::TEXT, 4, '0');
+        RETURN v_uhid;
+      END;
+      $$;
+
+
+ALTER FUNCTION public.generate_uhid_func(p_organization_id uuid) OWNER TO skavuturi;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: athlete_item_logs; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.athlete_item_logs (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid,
+    workout_item_id uuid NOT NULL,
+    athlete_id uuid,
+    logged_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    sets_completed jsonb,
+    rpe integer,
+    notes text,
+    skipped boolean DEFAULT false,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.athlete_item_logs OWNER TO skavuturi;
+
+--
+-- Name: athlete_workout_completions; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.athlete_workout_completions (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    athlete_id uuid,
+    workout_day_id uuid,
+    organization_id uuid,
+    completed_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    overall_notes text,
+    completion_status text DEFAULT 'completed'::text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.athlete_workout_completions OWNER TO skavuturi;
+
+--
+-- Name: authsessions; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.authsessions (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    user_id uuid NOT NULL,
+    otp_code text NOT NULL,
+    expires_at timestamp with time zone NOT NULL
+);
+
+
+ALTER TABLE public.authsessions OWNER TO skavuturi;
+
+--
+-- Name: availabilityexceptions; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.availabilityexceptions (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid,
+    consultant_id uuid NOT NULL,
+    exception_date date NOT NULL,
+    start_time time without time zone,
+    end_time time without time zone,
+    is_blocked boolean DEFAULT true,
+    reason text
+);
+
+
+ALTER TABLE public.availabilityexceptions OWNER TO skavuturi;
+
+--
+-- Name: billitems; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.billitems (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    bill_id uuid NOT NULL,
+    package_id uuid,
+    amount numeric DEFAULT 0 NOT NULL,
+    discount numeric DEFAULT 0,
+    total numeric DEFAULT 0 NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.billitems OWNER TO skavuturi;
+
+--
+-- Name: billpayments; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.billpayments (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    bill_id uuid NOT NULL,
+    client_id uuid,
+    amount numeric NOT NULL,
+    payment_method text,
+    transaction_id text,
+    recorded_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.billpayments OWNER TO skavuturi;
+
+--
+-- Name: bills; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.bills (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    amount numeric DEFAULT 0 NOT NULL,
+    discount numeric DEFAULT 0,
+    total numeric DEFAULT 0 NOT NULL,
+    status text DEFAULT 'unpaid'::text NOT NULL,
+    referral_source_id uuid,
+    notes text,
+    include_notes_in_invoice boolean DEFAULT false,
+    discount_authorized_by text,
+    billed_by_id uuid,
+    billed_by_name text,
+    billing_staff_name text,
+    transaction_id text,
+    payment_method text,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    deleted_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    subscription_id uuid,
+    due_date date
+);
+
+
+ALTER TABLE public.bills OWNER TO skavuturi;
+
+--
+-- Name: bulk_assignments; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.bulk_assignments (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    questionnaire_id uuid NOT NULL,
+    specialist_id uuid NOT NULL,
+    total_clients integer DEFAULT 0 NOT NULL,
+    responded_count integer DEFAULT 0 NOT NULL,
+    status text DEFAULT 'active'::text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.bulk_assignments OWNER TO skavuturi;
+
+--
+-- Name: client_group_members; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.client_group_members (
+    group_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    added_by uuid,
+    added_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.client_group_members OWNER TO skavuturi;
+
+--
+-- Name: client_groups; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.client_groups (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    description text,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.client_groups OWNER TO skavuturi;
+
+--
+-- Name: clientadminnotes; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.clientadminnotes (
+    client_id uuid NOT NULL,
+    remarks text NOT NULL,
+    updated_by uuid,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.clientadminnotes OWNER TO skavuturi;
+
+--
+-- Name: clientdocuments; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.clientdocuments (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    client_id uuid NOT NULL,
+    organization_id uuid NOT NULL,
+    document_name text NOT NULL,
+    category text,
+    document_type text,
+    file_path text NOT NULL,
+    uploaded_by uuid,
+    uploaded_by_role text,
+    notes text,
+    access_level text DEFAULT 'Medical_Staff_Only'::text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.clientdocuments OWNER TO skavuturi;
+
+--
+-- Name: cliententitlements; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.cliententitlements (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    invoice_id uuid,
+    package_id uuid,
+    service_id uuid,
+    service_type text NOT NULL,
+    granted_sessions integer NOT NULL,
+    sessions_used integer DEFAULT 0,
+    status text DEFAULT 'active'::text,
+    bill_item_id uuid,
+    notes text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.cliententitlements OWNER TO skavuturi;
+
+--
+-- Name: clientorganizations; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.clientorganizations (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.clientorganizations OWNER TO skavuturi;
+
+--
+-- Name: clients; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.clients (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    location_id uuid,
+    uhid text NOT NULL,
+    registered_on timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    honorific text,
+    first_name text NOT NULL,
+    middle_name text,
+    last_name text NOT NULL,
+    gender text,
+    mobile_no text NOT NULL,
+    aadhaar_no text,
+    blood_group text,
+    dob date,
+    age integer,
+    email text,
+    alternate_mobile_no text,
+    occupation text,
+    sport text,
+    athlete_type text,
+    org_name text,
+    address text,
+    locality text,
+    pincode text,
+    city text,
+    district text,
+    state text,
+    country text DEFAULT 'India'::text,
+    has_insurance boolean DEFAULT false,
+    insurance_provider text,
+    insurance_policy_no text,
+    insurance_validity date,
+    insurance_coverage_amount numeric,
+    is_vip boolean DEFAULT false,
+    referral_source text,
+    referral_source_detail text,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    profile_id uuid,
+    assigned_consultant_id uuid
+);
+
+
+ALTER TABLE public.clients OWNER TO skavuturi;
+
+--
+-- Name: consultant_services; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.consultant_services (
+    organization_id uuid NOT NULL,
+    consultant_id uuid NOT NULL,
+    service_id uuid NOT NULL
+);
+
+
+ALTER TABLE public.consultant_services OWNER TO skavuturi;
+
+--
+-- Name: consultantavailability; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.consultantavailability (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid,
+    consultant_id uuid NOT NULL,
+    day_of_week integer NOT NULL,
+    start_time time without time zone NOT NULL,
+    end_time time without time zone NOT NULL,
+    slot_duration_interval integer DEFAULT 30,
+    buffer_time integer DEFAULT 0
+);
+
+
+ALTER TABLE public.consultantavailability OWNER TO skavuturi;
+
+--
+-- Name: emergency_alerts; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.emergency_alerts (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    staff_id uuid NOT NULL,
+    status text DEFAULT 'unresolved'::text,
+    reason text,
+    latitude numeric,
+    longitude numeric,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.emergency_alerts OWNER TO skavuturi;
+
+--
+-- Name: enquiries; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.enquiries (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    first_name text NOT NULL,
+    last_name text,
+    mobile_no text NOT NULL,
+    email text,
+    looking_for text,
+    preferred_call_time text,
+    referral_source text,
+    referral_details text,
+    work_place text,
+    notes text,
+    status text DEFAULT 'pending'::text,
+    linked_client_id uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    next_follow_up_at timestamp with time zone,
+    last_interaction_at timestamp with time zone
+);
+
+
+ALTER TABLE public.enquiries OWNER TO skavuturi;
+
+--
+-- Name: enquiryinteractions; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.enquiryinteractions (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    enquiry_id uuid NOT NULL,
+    interaction_type text NOT NULL,
+    response_text text,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    follow_up_required boolean DEFAULT false,
+    follow_up_at timestamp with time zone
+);
+
+
+ALTER TABLE public.enquiryinteractions OWNER TO skavuturi;
+
+--
+-- Name: exercises; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.exercises (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    category text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.exercises OWNER TO skavuturi;
+
+--
+-- Name: form_responses; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.form_responses (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    form_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    specialist_id uuid,
+    bulk_assignment_id uuid,
+    status text DEFAULT 'pending'::text,
+    response_data jsonb,
+    clinical_interpretation text,
+    submitted_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.form_responses OWNER TO skavuturi;
+
+--
+-- Name: group_attendance; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.group_attendance (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    session_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    attendance_status text DEFAULT 'Present'::text NOT NULL,
+    notes text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.group_attendance OWNER TO skavuturi;
+
+--
+-- Name: hr_employees; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.hr_employees (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    profile_id uuid NOT NULL,
+    job_id uuid,
+    date_of_joining date,
+    employment_type text,
+    bank_name text,
+    bank_account_no text,
+    ifsc_code text,
+    emergency_contact_name text,
+    emergency_contact_phone text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.hr_employees OWNER TO skavuturi;
+
+--
+-- Name: hr_jobs; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.hr_jobs (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    description text,
+    is_active boolean DEFAULT true,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.hr_jobs OWNER TO skavuturi;
+
+--
+-- Name: hrattendancelogs; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.hrattendancelogs (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    profile_id uuid NOT NULL,
+    type text NOT NULL,
+    latitude numeric,
+    longitude numeric,
+    distance_from_center numeric,
+    is_within_geofence boolean DEFAULT true,
+    metadata jsonb,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.hrattendancelogs OWNER TO skavuturi;
+
+--
+-- Name: hrleaves; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.hrleaves (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    employee_id uuid NOT NULL,
+    leave_type text NOT NULL,
+    start_date date NOT NULL,
+    end_date date NOT NULL,
+    reason text,
+    status text DEFAULT 'Requested'::text,
+    approved_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.hrleaves OWNER TO skavuturi;
+
+--
+-- Name: injuries; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.injuries (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    diagnosis text NOT NULL,
+    injury_type text NOT NULL,
+    region text NOT NULL,
+    injury_date timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    status text DEFAULT 'Active'::text NOT NULL,
+    side text,
+    onset text,
+    mechanism text,
+    notes text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.injuries OWNER TO skavuturi;
+
+--
+-- Name: injury_master_data; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.injury_master_data (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    region text NOT NULL,
+    injury_type text NOT NULL,
+    diagnosis text NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.injury_master_data OWNER TO skavuturi;
+
+--
+-- Name: liftitems; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.liftitems (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    workout_item_id uuid NOT NULL,
+    exercise_id uuid NOT NULL,
+    sets integer DEFAULT 1 NOT NULL,
+    reps text,
+    load_type text DEFAULT 'kg'::text,
+    load_value numeric,
+    tempo text,
+    rest_time_secs integer,
+    additional_info text,
+    workout_grouping text
+);
+
+
+ALTER TABLE public.liftitems OWNER TO skavuturi;
+
+--
+-- Name: locations; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.locations (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    address text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.locations OWNER TO skavuturi;
+
+--
+-- Name: max_pr_records; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.max_pr_records (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    athlete_id uuid,
+    exercise_id uuid,
+    value numeric NOT NULL,
+    is_current boolean DEFAULT true,
+    recorded_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.max_pr_records OWNER TO skavuturi;
+
+--
+-- Name: notification_reads; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.notification_reads (
+    notification_id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    read_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.notification_reads OWNER TO skavuturi;
+
+--
+-- Name: notifications; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.notifications (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    title text NOT NULL,
+    content text NOT NULL,
+    type text DEFAULT 'info'::text,
+    target_role text,
+    target_user_id uuid,
+    is_broadcast boolean DEFAULT false,
+    priority text DEFAULT 'normal'::text,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.notifications OWNER TO skavuturi;
+
+--
+-- Name: organizations; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.organizations (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    name text NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    deleted_at timestamp with time zone,
+    org_code text,
+    slug text,
+    subscription_plan text DEFAULT 'pro'::text,
+    status text DEFAULT 'active'::text,
+    uhid_prefix text,
+    logo_url text,
+    official_name text,
+    official_address text,
+    contact_email text,
+    contact_phone text,
+    clinic_latitude numeric,
+    clinic_longitude numeric,
+    geofence_radius numeric,
+    enable_geofencing boolean DEFAULT false,
+    enable_ip_locking boolean DEFAULT false,
+    allowed_ips text,
+    allow_custom_duration boolean DEFAULT false,
+    default_slot_duration integer DEFAULT 60
+);
+
+
+ALTER TABLE public.organizations OWNER TO skavuturi;
+
+--
+-- Name: packages; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.packages (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    description text,
+    price numeric DEFAULT 0 NOT NULL,
+    deleted_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.packages OWNER TO skavuturi;
+
+--
+-- Name: packageservices; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.packageservices (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    package_id uuid NOT NULL,
+    service_id uuid NOT NULL,
+    sessions_included integer DEFAULT 1 NOT NULL
+);
+
+
+ALTER TABLE public.packageservices OWNER TO skavuturi;
+
+--
+-- Name: performance_assessments; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.performance_assessments (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid,
+    athlete_id uuid NOT NULL,
+    category text NOT NULL,
+    test_name text NOT NULL,
+    metrics jsonb DEFAULT '{}'::jsonb NOT NULL,
+    recorded_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.performance_assessments OWNER TO skavuturi;
+
+--
+-- Name: physiosessiondetails; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.physiosessiondetails (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    session_id uuid,
+    injury_id uuid,
+    pain_score integer,
+    modality_used text,
+    treatment_type text,
+    manual_therapy text,
+    exercise_given text,
+    range_of_motion text,
+    strength_progress text,
+    clinical_notes text,
+    next_plan text,
+    soreness_data jsonb,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.physiosessiondetails OWNER TO skavuturi;
+
+--
+-- Name: profiles; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.profiles (
+    id uuid NOT NULL,
+    first_name text NOT NULL,
+    last_name text NOT NULL,
+    organization_id uuid,
+    is_approved boolean DEFAULT false,
+    uhid text,
+    ams_role text,
+    profession text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    avatar_url text,
+    mobile_no text
+);
+
+
+ALTER TABLE public.profiles OWNER TO skavuturi;
+
+--
+-- Name: program_assignments; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.program_assignments (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    athlete_id uuid,
+    program_id uuid NOT NULL,
+    batch_id uuid,
+    start_date date NOT NULL,
+    status text DEFAULT 'active'::text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.program_assignments OWNER TO skavuturi;
+
+--
+-- Name: questionnaires; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.questionnaires (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    classification text DEFAULT 'performance'::text,
+    questions jsonb DEFAULT '[]'::jsonb NOT NULL,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.questionnaires OWNER TO skavuturi;
+
+--
+-- Name: referralsources; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.referralsources (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.referralsources OWNER TO skavuturi;
+
+--
+-- Name: refunds; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.refunds (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    bill_id uuid,
+    amount numeric NOT NULL,
+    refund_mode text,
+    transaction_id text,
+    refund_proof_url text,
+    reason text,
+    notes text,
+    status text DEFAULT 'pending'::text,
+    is_override boolean DEFAULT false,
+    authorized_by text,
+    is_entitlement_reversed boolean DEFAULT false,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.refunds OWNER TO skavuturi;
+
+--
+-- Name: rehab_progress; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.rehab_progress (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    injury_id uuid NOT NULL,
+    status text NOT NULL,
+    notes text,
+    metrics jsonb DEFAULT '{}'::jsonb,
+    recorded_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.rehab_progress OWNER TO skavuturi;
+
+--
+-- Name: report_templates; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.report_templates (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    file_path text NOT NULL,
+    description text,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.report_templates OWNER TO skavuturi;
+
+--
+-- Name: scientific_resources; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.scientific_resources (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    athlete_id uuid,
+    title text NOT NULL,
+    category text NOT NULL,
+    type text NOT NULL,
+    description text,
+    url text NOT NULL,
+    thumbnail_url text,
+    tags text[],
+    is_public boolean DEFAULT false,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.scientific_resources OWNER TO skavuturi;
+
+--
+-- Name: servicepackages; Type: VIEW; Schema: public; Owner: skavuturi
+--
+
+CREATE VIEW public.servicepackages AS
+ SELECT id,
+    organization_id,
+    name,
+    description,
+    price,
+    deleted_at,
+    created_at,
+    updated_at
+   FROM public.packages;
+
+
+ALTER VIEW public.servicepackages OWNER TO skavuturi;
+
+--
+-- Name: services; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.services (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    category text DEFAULT 'General'::text,
+    is_active boolean DEFAULT true,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.services OWNER TO skavuturi;
+
+--
+-- Name: sessions; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.sessions (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    therapist_id uuid,
+    scientist_id uuid,
+    entitlement_id uuid,
+    service_id uuid,
+    service_type text NOT NULL,
+    session_mode text DEFAULT 'Individual'::text,
+    scheduled_start timestamp with time zone NOT NULL,
+    scheduled_end timestamp with time zone NOT NULL,
+    actual_start timestamp with time zone,
+    actual_end timestamp with time zone,
+    status text DEFAULT 'Planned'::text NOT NULL,
+    cancellation_reason text,
+    is_unentitled boolean DEFAULT false,
+    created_by uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    preference_type text DEFAULT 'Strict'::text,
+    is_flexible_routing boolean DEFAULT false
+);
+
+
+ALTER TABLE public.sessions OWNER TO skavuturi;
+
+--
+-- Name: sessiontypes; Type: VIEW; Schema: public; Owner: skavuturi
+--
+
+CREATE VIEW public.sessiontypes AS
+ SELECT id,
+    organization_id,
+    name,
+    category,
+    is_active,
+    created_at
+   FROM public.services;
+
+
+ALTER VIEW public.sessiontypes OWNER TO skavuturi;
+
+--
+-- Name: subscription_logs; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.subscription_logs (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    subscription_id uuid NOT NULL,
+    event text NOT NULL,
+    details jsonb DEFAULT '{}'::jsonb,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.subscription_logs OWNER TO skavuturi;
+
+--
+-- Name: subscriptions; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.subscriptions (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    package_id uuid NOT NULL,
+    status text DEFAULT 'Active'::text NOT NULL,
+    current_period_start date DEFAULT CURRENT_DATE NOT NULL,
+    current_period_end date,
+    billing_cycle text NOT NULL,
+    auto_pay boolean DEFAULT false,
+    next_billing_date date,
+    grace_period_end date,
+    cancel_at_period_end boolean DEFAULT false,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    dunning_step integer DEFAULT 0,
+    last_dunning_at timestamp with time zone,
+    last_billing_date date,
+    CONSTRAINT subscriptions_status_check CHECK ((status = ANY (ARRAY['Active'::text, 'Past Due'::text, 'Suspended'::text, 'Cancelled'::text])))
+);
+
+
+ALTER TABLE public.subscriptions OWNER TO skavuturi;
+
+--
+-- Name: trainingprograms; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.trainingprograms (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    name text NOT NULL,
+    description text,
+    scientist_id uuid,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.trainingprograms OWNER TO skavuturi;
+
+--
+-- Name: uhidsequences; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.uhidsequences (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    year_month text NOT NULL,
+    last_serial integer DEFAULT 0 NOT NULL
+);
+
+
+ALTER TABLE public.uhidsequences OWNER TO skavuturi;
+
+--
+-- Name: users; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.users (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    email text NOT NULL,
+    password_hash text,
+    role text DEFAULT 'user'::text NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.users OWNER TO skavuturi;
+
+--
+-- Name: waitlist; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.waitlist (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    therapist_id uuid,
+    service_id uuid,
+    preferred_date date NOT NULL,
+    preferred_time_slot text,
+    preference_type text,
+    status text DEFAULT 'Waiting'::text,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.waitlist OWNER TO skavuturi;
+
+--
+-- Name: wellness_logs; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.wellness_logs (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    athlete_id uuid NOT NULL,
+    sleep_score integer,
+    stress_level integer,
+    soreness_level integer,
+    fatigue_level integer,
+    soreness_data jsonb,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.wellness_logs OWNER TO skavuturi;
+
+--
+-- Name: workoutdays; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.workoutdays (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    program_id uuid NOT NULL,
+    organization_id uuid,
+    title text NOT NULL,
+    display_order integer NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.workoutdays OWNER TO skavuturi;
+
+--
+-- Name: workoutitems; Type: TABLE; Schema: public; Owner: skavuturi
+--
+
+CREATE TABLE public.workoutitems (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    workout_day_id uuid NOT NULL,
+    item_type text NOT NULL,
+    display_order integer NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.workoutitems OWNER TO skavuturi;
+
+--
+-- Data for Name: athlete_item_logs; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.athlete_item_logs (id, organization_id, workout_item_id, athlete_id, logged_at, sets_completed, rpe, notes, skipped, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: athlete_workout_completions; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.athlete_workout_completions (id, athlete_id, workout_day_id, organization_id, completed_at, overall_notes, completion_status, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: authsessions; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.authsessions (id, user_id, otp_code, expires_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: availabilityexceptions; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.availabilityexceptions (id, organization_id, consultant_id, exception_date, start_time, end_time, is_blocked, reason) FROM stdin;
+\.
+
+
+--
+-- Data for Name: billitems; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.billitems (id, organization_id, bill_id, package_id, amount, discount, total, created_at) FROM stdin;
+ce91e162-514a-4b02-b5b2-2a050f641cb0	d735732c-5951-45e6-bb16-7668b8a95925	74bcb5d6-a661-4162-88b6-b94025fc4104	6b337afc-963c-49e6-bbd9-77da497202fd	15000	3000	12000	2026-05-20 11:15:47.637727+00
+\.
+
+
+--
+-- Data for Name: billpayments; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.billpayments (id, organization_id, bill_id, client_id, amount, payment_method, transaction_id, recorded_by, created_at) FROM stdin;
+68164f52-6cc5-4678-904b-23c06aab3f99	d735732c-5951-45e6-bb16-7668b8a95925	74bcb5d6-a661-4162-88b6-b94025fc4104	a5ba9385-757c-4647-b02b-ec44df42425f	12000	Cash		fd35fa21-0837-4d8a-a722-90595356aaec	2026-05-20 11:16:07.181604+00
+\.
+
+
+--
+-- Data for Name: bills; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.bills (id, organization_id, client_id, amount, discount, total, status, referral_source_id, notes, include_notes_in_invoice, discount_authorized_by, billed_by_id, billed_by_name, billing_staff_name, transaction_id, payment_method, updated_at, deleted_at, created_at, subscription_id, due_date) FROM stdin;
+74bcb5d6-a661-4162-88b6-b94025fc4104	d735732c-5951-45e6-bb16-7668b8a95925	a5ba9385-757c-4647-b02b-ec44df42425f	15000	3000	12000	Paid	\N		f	CEO	fd35fa21-0837-4d8a-a722-90595356aaec	Sai Rupesh Kavuturi	Sai Rupesh Kavuturi	\N	\N	2026-05-20 11:16:07.181604+00	\N	2026-05-20 11:15:47.637727+00	\N	\N
+\.
+
+
+--
+-- Data for Name: bulk_assignments; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.bulk_assignments (id, organization_id, questionnaire_id, specialist_id, total_clients, responded_count, status, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: client_group_members; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.client_group_members (group_id, client_id, added_by, added_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: client_groups; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.client_groups (id, organization_id, name, description, created_by, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: clientadminnotes; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.clientadminnotes (client_id, remarks, updated_by, updated_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: clientdocuments; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.clientdocuments (id, client_id, organization_id, document_name, category, document_type, file_path, uploaded_by, uploaded_by_role, notes, access_level, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: cliententitlements; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.cliententitlements (id, organization_id, client_id, invoice_id, package_id, service_id, service_type, granted_sessions, sessions_used, status, bill_item_id, notes, created_at, updated_at) FROM stdin;
+fd8270c5-0c4b-460b-8ba2-ed1472084bc9	d735732c-5951-45e6-bb16-7668b8a95925	a5ba9385-757c-4647-b02b-ec44df42425f	\N	\N	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	Physiotherapy	10	0	active	ce91e162-514a-4b02-b5b2-2a050f641cb0	\N	2026-05-20 11:16:07.181604+00	2026-05-20 11:16:07.181604+00
+\.
+
+
+--
+-- Data for Name: clientorganizations; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.clientorganizations (id, organization_id, name, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: clients; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.clients (id, organization_id, location_id, uhid, registered_on, honorific, first_name, middle_name, last_name, gender, mobile_no, aadhaar_no, blood_group, dob, age, email, alternate_mobile_no, occupation, sport, athlete_type, org_name, address, locality, pincode, city, district, state, country, has_insurance, insurance_provider, insurance_policy_no, insurance_validity, insurance_coverage_amount, is_vip, referral_source, referral_source_detail, created_by, created_at, updated_at, profile_id, assigned_consultant_id) FROM stdin;
+a5ba9385-757c-4647-b02b-ec44df42425f	d735732c-5951-45e6-bb16-7668b8a95925	\N	ISH05260002	2026-05-20 10:05:12.232259+00	Mr.	Sai Pavan		Kavuturi	Male	+91 8179830658		O+	2001-02-28	25	saipavan@gmail.com	\N	General Population	\N		\N	12-10-416/8/C/1, Apt 301, Adi Lakshmi Residency, SBI Lane	Warasiguda	500061	Secunderabad	Hyderabad	Telangana	India	f	\N	\N	\N	\N	t	\N	\N	fd35fa21-0837-4d8a-a722-90595356aaec	2026-05-20 10:05:12.232259+00	2026-05-20 10:05:12.232259+00	\N	62970e9a-5030-4acb-9837-d170f3161667
+\.
+
+
+--
+-- Data for Name: consultant_services; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.consultant_services (organization_id, consultant_id, service_id) FROM stdin;
+d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	2225c71e-8a92-4313-a8c6-46364fe49979
+d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f
+d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	9f816a75-ebe2-48e1-a983-c55659f50930
+\.
+
+
+--
+-- Data for Name: consultantavailability; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.consultantavailability (id, organization_id, consultant_id, day_of_week, start_time, end_time, slot_duration_interval, buffer_time) FROM stdin;
+cb0a1bcd-a96f-415a-9e0e-43b0dc240fb9	d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	1	09:00:00	17:00:00	\N	0
+308ccd3a-f39e-477c-9636-24335356cd05	d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	2	09:00:00	17:00:00	\N	0
+8867ed2e-64cb-4f49-8c12-a37f92a160e2	d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	3	09:00:00	17:00:00	\N	0
+c05016bc-1807-46b1-811d-b59686797457	d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	4	09:00:00	17:00:00	\N	0
+b4d8592e-c350-4f93-8857-482d65eaae5d	d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	5	09:00:00	17:00:00	\N	0
+193b531b-1a6a-4ee8-afd9-754ee8feb53f	d735732c-5951-45e6-bb16-7668b8a95925	62970e9a-5030-4acb-9837-d170f3161667	6	09:00:00	17:00:00	\N	0
+\.
+
+
+--
+-- Data for Name: emergency_alerts; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.emergency_alerts (id, organization_id, staff_id, status, reason, latitude, longitude, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: enquiries; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.enquiries (id, organization_id, first_name, last_name, mobile_no, email, looking_for, preferred_call_time, referral_source, referral_details, work_place, notes, status, linked_client_id, created_at, next_follow_up_at, last_interaction_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: enquiryinteractions; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.enquiryinteractions (id, enquiry_id, interaction_type, response_text, created_by, created_at, follow_up_required, follow_up_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: exercises; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.exercises (id, organization_id, name, category, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: form_responses; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.form_responses (id, organization_id, form_id, client_id, specialist_id, bulk_assignment_id, status, response_data, clinical_interpretation, submitted_at, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: group_attendance; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.group_attendance (id, session_id, client_id, attendance_status, notes, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: hr_employees; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.hr_employees (id, organization_id, profile_id, job_id, date_of_joining, employment_type, bank_name, bank_account_no, ifsc_code, emergency_contact_name, emergency_contact_phone, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: hr_jobs; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.hr_jobs (id, organization_id, name, description, is_active, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: hrattendancelogs; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.hrattendancelogs (id, organization_id, profile_id, type, latitude, longitude, distance_from_center, is_within_geofence, metadata, created_at) FROM stdin;
+581bd479-44c6-4777-b612-55dacdeb3994	d735732c-5951-45e6-bb16-7668b8a95925	fd35fa21-0837-4d8a-a722-90595356aaec	check_in	17.43911088986147	78.34846880093718	87.34946706564288	t	{"accuracy": 59, "ip_address": "183.82.122.72", "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36", "is_ip_allowed": true}	2026-05-20 08:52:04.152706+00
+22551221-bd6d-47de-92ba-ab935d071dc9	d735732c-5951-45e6-bb16-7668b8a95925	fd35fa21-0837-4d8a-a722-90595356aaec	check_out	17.439097612782415	78.34845794094356	85.24818931677362	t	{"accuracy": 59, "ip_address": "183.82.102.75", "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36", "is_ip_allowed": true}	2026-05-20 11:18:58.332804+00
+\.
+
+
+--
+-- Data for Name: hrleaves; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.hrleaves (id, organization_id, employee_id, leave_type, start_date, end_date, reason, status, approved_by, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: injuries; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.injuries (id, organization_id, client_id, diagnosis, injury_type, region, injury_date, status, side, onset, mechanism, notes, created_at, updated_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: injury_master_data; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.injury_master_data (id, organization_id, region, injury_type, diagnosis, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: liftitems; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.liftitems (id, workout_item_id, exercise_id, sets, reps, load_type, load_value, tempo, rest_time_secs, additional_info, workout_grouping) FROM stdin;
+\.
+
+
+--
+-- Data for Name: locations; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.locations (id, organization_id, name, address, created_at, updated_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: max_pr_records; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.max_pr_records (id, athlete_id, exercise_id, value, is_current, recorded_at, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: notification_reads; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.notification_reads (notification_id, user_id, read_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: notifications; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.notifications (id, organization_id, title, content, type, target_role, target_user_id, is_broadcast, priority, created_by, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: organizations; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.organizations (id, name, created_at, updated_at, deleted_at, org_code, slug, subscription_plan, status, uhid_prefix, logo_url, official_name, official_address, contact_email, contact_phone, clinic_latitude, clinic_longitude, geofence_radius, enable_geofencing, enable_ip_locking, allowed_ips, allow_custom_duration, default_slot_duration) FROM stdin;
+d735732c-5951-45e6-bb16-7668b8a95925	ISHPO Headquarters	2026-05-12 12:34:34.865286+00	2026-05-20 07:25:57.126711+00	\N	106356	\N	pro	active	ISH	/uploads/logo-1779261957084-264629890.jpg	\N	\N	\N	\N	17.43860308864784	78.3490910368821	\N	t	f	\N	f	60
+5ca011df-5a6a-4848-a8b2-80da87d5bae5	Main Clinic	2026-05-20 10:07:06.733711+00	2026-05-20 10:07:06.733711+00	\N	123456	\N	pro	active	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	f	\N	f	60
+\.
+
+
+--
+-- Data for Name: packages; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.packages (id, organization_id, name, description, price, deleted_at, created_at, updated_at) FROM stdin;
+458f40db-18b3-49ce-a438-d310370503b8	d735732c-5951-45e6-bb16-7668b8a95925	ACTIVE RECOVERY TRAINING -CAT  A	\N	200	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+7e3865a8-e032-46b4-a6a5-39ca5bec4104	d735732c-5951-45e6-bb16-7668b8a95925	ACTIVE RECOVERY TRAINING -CAT  B	\N	1000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+a6d695b7-81ad-45d1-a69c-8428eaf3482c	d735732c-5951-45e6-bb16-7668b8a95925	ACTIVE RECOVERY TRAINING -CAT  C	\N	2000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+5be22e1b-57b6-48d6-a286-c7c3df3788de	d735732c-5951-45e6-bb16-7668b8a95925	ADDITIONAL JOINT TAPING	\N	150	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+6c79ca49-09b7-4fae-87ad-c3ad31847d5b	d735732c-5951-45e6-bb16-7668b8a95925	ANKLE TAPING	\N	500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+77ef52e7-0538-4ba3-94aa-a015f39ffdfc	d735732c-5951-45e6-bb16-7668b8a95925	ATHLETE BLOOD PROFILE	\N	3000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+1530ed03-4446-479e-998a-bd06063383e1	d735732c-5951-45e6-bb16-7668b8a95925	ATHLETE HEALTH  AND PERFORMANCE TRAINING	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+eb2ae758-8ef8-43f0-98d7-eae7b8aaa6a1	d735732c-5951-45e6-bb16-7668b8a95925	ATHLETE HEALTH AND PERFORMANCE TRAINING (CRICKET) CAT -I	\N	50000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+22f4c593-012e-4dca-be67-8363ea8f19b3	d735732c-5951-45e6-bb16-7668b8a95925	ATHLETE HEALTH AND PERFORMANCE TRAINING (CRICKET) CAT -II	\N	100000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+f54cdde3-ff97-4ba2-a9b7-0e7ded7fa329	d735732c-5951-45e6-bb16-7668b8a95925	ATHLETE MUSCULOSKELETON (MSK) HEALTH STRENGTH AND MOBILITY ASSESSMENT	\N	10000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+b66dd457-dd34-4e78-ae96-feace9aebc64	d735732c-5951-45e6-bb16-7668b8a95925	ATHLETES  PERFORMANCE  & ASSESSMENT PROGRAM	\N	6000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+d09c9742-d050-49c9-9b6d-3d87b8de68a0	d735732c-5951-45e6-bb16-7668b8a95925	BODY COMPOSITION ANALYSIS (INBODY)	\N	1500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+28c8d98a-8e1e-4e24-955e-b2da23865985	d735732c-5951-45e6-bb16-7668b8a95925	CHAMP Jr	\N	5000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+4c59ace0-7039-4b59-8ff8-0ab17f830e4d	d735732c-5951-45e6-bb16-7668b8a95925	CHAMP Sr	\N	5000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+2274ad34-60cf-4b3b-aa35-a528ca9c7937	d735732c-5951-45e6-bb16-7668b8a95925	ELBOW TAPING	\N	300	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+6b337afc-963c-49e6-bbd9-77da497202fd	d735732c-5951-45e6-bb16-7668b8a95925	ELBOW & WRIST SPECIALIZED PHYSIOTHERAPY - 10 SESSIONS	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+124528c8-3d7e-4e3f-bab5-2f7d104e5773	d735732c-5951-45e6-bb16-7668b8a95925	ELBOW & WRIST SPECIALIZED PHYSIOTHERAPY - 5 SESSIONS	\N	9000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+3d8812c3-c9f9-47db-847e-fd6dc5ddeb21	d735732c-5951-45e6-bb16-7668b8a95925	FOOT & ANKLE SPECIALIZED PHYSIOTHERAPY - 10 SESSIONS	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+d7dfd7cb-757b-451c-bd31-ad5533e3d1f0	d735732c-5951-45e6-bb16-7668b8a95925	FOOT & ANKLE SPECIALIZED PHYSIOTHERAPY - 5 SESSIONS	\N	9000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+67c34da9-d9cd-4c59-90b5-ffc6cf00b28b	d735732c-5951-45e6-bb16-7668b8a95925	FOREARM TAPING	\N	300	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+0541330f-f409-41b8-9fdb-b286370eb059	d735732c-5951-45e6-bb16-7668b8a95925	GENERAL NUTRITION PACKAGE 1 MONTH	\N	10000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+0e3de44f-76f9-45aa-89fd-a1eced2ba1f4	d735732c-5951-45e6-bb16-7668b8a95925	GENERAL NUTRITION PACKAGE 3 MONTHS	\N	25000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+8f28fb3c-ccf9-4385-aa12-873eb3796adc	d735732c-5951-45e6-bb16-7668b8a95925	GENERAL NUTRITION PACKAGE 6 MONTHS	\N	45000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+5bb7e360-2ab0-4b10-b3c3-643ed83abc3f	d735732c-5951-45e6-bb16-7668b8a95925	HIP ASSESSMENT (Re-Assessment / HipDevices)	\N	2500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+bd5ba0dd-f4a5-461b-b6fb-c818be74384b	d735732c-5951-45e6-bb16-7668b8a95925	HIP & KNEE JOINTS-MUSCLE  STRENGTH AND MOBILITY ASSESSMENT	\N	8000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+f9784876-8bc2-4f49-9edb-ef81510df6c3	d735732c-5951-45e6-bb16-7668b8a95925	HIP & KNEE SPECIALIZED PHYSIOTHERAPY - 10 SESSIONS	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+4b9224c9-2613-4946-9937-a1f7e30ad25d	d735732c-5951-45e6-bb16-7668b8a95925	HIP & KNEE SPECIALIZED PHYSIOTHERAPY - 5 SESSIONS	\N	9000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+28d2c2f8-36cf-499b-94b2-598d2961f631	d735732c-5951-45e6-bb16-7668b8a95925	HIP STRENGTH AND MOBILITY ASSESSMENT	\N	4000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+2cd07632-a2d0-47d7-81d8-a81925d059f4	d735732c-5951-45e6-bb16-7668b8a95925	HIP TAPING	\N	600	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+bc6ece84-8fc5-45d6-a6db-ce8af85131a8	d735732c-5951-45e6-bb16-7668b8a95925	INJURY MANAGEMENT - 12 Sessions	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+12a06d97-6560-4628-a587-b9f5ee285371	d735732c-5951-45e6-bb16-7668b8a95925	INJURY MANAGEMENT - 24 Sessions	\N	30000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+aa4328e0-6693-4463-adbd-29fe4d6128a3	d735732c-5951-45e6-bb16-7668b8a95925	INJURY MANAGEMENT - Single Session	\N	1500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+a432c427-168c-49e2-b52b-c103c25aea57	d735732c-5951-45e6-bb16-7668b8a95925	KINESIO TAPE	\N	700	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+055e2de8-aa5e-4287-9c63-90c786578b0d	d735732c-5951-45e6-bb16-7668b8a95925	KNEE ASSESSMENT (Re-Assessment / KneeDevices)	\N	2500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+3c3c6d21-91c9-4cb5-b942-5a549e13b0bd	d735732c-5951-45e6-bb16-7668b8a95925	KNEE STRENGTH AND MOBILITY ASSESSMENT	\N	4000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+c3b34a5e-4e0e-4990-ae05-2cd75f3e2247	d735732c-5951-45e6-bb16-7668b8a95925	KNEE TAPING	\N	400	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+c09617bb-67ae-45e4-a5a1-583c122db93c	d735732c-5951-45e6-bb16-7668b8a95925	LOOP BAND BLUE	\N	700	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+d673d06b-61d1-4768-b492-2707960d135b	d735732c-5951-45e6-bb16-7668b8a95925	LOOP BAND GREEN	\N	600	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+51b6d741-6dc4-48bf-a839-1f2e32e9c3bd	d735732c-5951-45e6-bb16-7668b8a95925	LOW BACK & HIP  & KNEE STRENGTH AND MOBILITY ASSESSMENT	\N	10000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+fb038aa3-d1d4-4a3b-92c2-01ecdaefeee4	d735732c-5951-45e6-bb16-7668b8a95925	LOW BACK & HIP   STRENGTH AND MOBILITY ASSESSMENT	\N	8000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+f0084af4-4f92-47d8-b4be-05743fca7bf1	d735732c-5951-45e6-bb16-7668b8a95925	LOW BACK STRENGTH AND MOBILITY ASSESSMENT	\N	6000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+0ad0aacb-e088-4668-a294-dd7b74a2f7e7	d735732c-5951-45e6-bb16-7668b8a95925	LYMPHATIC DRAINAGE	\N	500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+c74d3600-3e83-4707-bc81-500ea9cf71a7	d735732c-5951-45e6-bb16-7668b8a95925	MUSCULOSKELETON(MSK) HEALTH & FITNESS TRAINING PROGRAM - 12 SESSESIONS ULTERNATE DAY	\N	18000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+133fbbd4-e0c8-451d-a6c7-a7bffd96781d	d735732c-5951-45e6-bb16-7668b8a95925	MUSCULOSKELETON(MSK) HEALTH & FITNESS TRAINING PROGRAM - 1 MONTH CAT-1	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+e2d2a289-39f8-449f-85c5-75ae0db07c97	d735732c-5951-45e6-bb16-7668b8a95925	MUSCULOSKELETON(MSK) HEALTH & FITNESS TRAINING PROGRAM - 1 MONTH CAT-2	\N	25000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+fbafe001-ccca-453b-8634-4c763cabe095	d735732c-5951-45e6-bb16-7668b8a95925	MUSCULOSKELETON(MSK) HEALTH & FITNESS TRAINING PROGRAM - Membership	\N	25000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+60651b3c-897f-4243-8c53-219cf613a3f9	d735732c-5951-45e6-bb16-7668b8a95925	MUSCULOSKELETON (MSK)  HEALTH STRENGTH AND MOBILITY ASSESSMENT	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+7094521e-d85c-4b53-8a6d-6ff19d02daed	d735732c-5951-45e6-bb16-7668b8a95925	MUSCULOSKELETON (MSK) SPECIALIZED  PHYSIOTHERAPY	\N	2000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+fc40a443-8d23-43f5-bde9-3d052343a409	d735732c-5951-45e6-bb16-7668b8a95925	NECK(CERVICAL SPINE ) &  SHOULDER   STRENGTH AND MOBILITY ASSESSMENT	\N	8000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+2621b6db-58b3-4ba2-b0f5-75afaebb6de1	d735732c-5951-45e6-bb16-7668b8a95925	NECK(CERVICAL spine )  STRENGTH AND MOBILITY ASSESSMENT	\N	4000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+ca502473-ade8-440d-beae-28e30578261e	d735732c-5951-45e6-bb16-7668b8a95925	NUTRITION PROGRAM (Regular) - 1 Week	\N	2500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+6efeeb9f-317d-48db-bba0-f1cd80934043	d735732c-5951-45e6-bb16-7668b8a95925	P TAPE	\N	1100	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+0b543e95-abc3-4ab0-af93-d2f0179cf1a0	d735732c-5951-45e6-bb16-7668b8a95925	RIGID TAPE	\N	800	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+e54eaa4f-5e1e-435c-92ca-2bfb13927a6b	d735732c-5951-45e6-bb16-7668b8a95925	RIGID TAPING	\N	500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+77d9432b-29fe-46b0-8729-ee62fbbefb68	d735732c-5951-45e6-bb16-7668b8a95925	SHOULDER ASSESSMENT (Re-Assessment / ShoulderDevices)	\N	2500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+0a136418-99d9-4fe4-b789-b4feb39a854b	d735732c-5951-45e6-bb16-7668b8a95925	SHOULDER SPECIALIZED PHYSIOTHERAPY - 10 SESSIONS	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+d4a57887-2b14-4c1d-85b0-f9c618861be9	d735732c-5951-45e6-bb16-7668b8a95925	SHOULDER SPECIALIZED PHYSIOTHERAPY - 5 SESSIONS	\N	9000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+875fe359-634a-4891-ad54-04e0c38abe09	d735732c-5951-45e6-bb16-7668b8a95925	SHOULDER STRENGTH AND MOBILITY ASSESSMENT	\N	6000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+0b7d4a9f-49a8-4fc2-8f48-afaf4dce6d05	d735732c-5951-45e6-bb16-7668b8a95925	SHOULDER TAPING	\N	400	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+7291d989-95c4-44c5-99b7-3e52be703bdd	d735732c-5951-45e6-bb16-7668b8a95925	SPINE HEALTH  ASSESSMENT (Re-Assessment / SpineDevices)	\N	3000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+32324f9f-3496-49e4-9ac7-6c2af9d8aef1	d735732c-5951-45e6-bb16-7668b8a95925	SPINE HEALTH -MUSCLE  STRENGTH AND MOBILITY ASSESSMENT	\N	8000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+02ddc595-943e-4c2c-811c-2a40ee4dab8d	d735732c-5951-45e6-bb16-7668b8a95925	SPINE SPECIALIZED PHYSIOTHERAPY	\N	2000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+814bf1d1-035f-407f-a40f-c88167175cdb	d735732c-5951-45e6-bb16-7668b8a95925	SPINE SPECIALIZED PHYSIOTHERAPY - 10 SESSIONS	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+75a62267-8724-4f56-8ba7-8b8959004d1c	d735732c-5951-45e6-bb16-7668b8a95925	SPINE SPECIALIZED PHYSIOTHERAPY - 5 SESSIONS	\N	9000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+a1760a9e-1002-46e1-82be-4d8be761a0d7	d735732c-5951-45e6-bb16-7668b8a95925	SPINE TAPING	\N	600	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+01454f1c-7fb3-4e86-8295-6f332782bebd	d735732c-5951-45e6-bb16-7668b8a95925	SPORTS NUTRITION PROGRAM - 1 WEEK	\N	3500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+02f52b53-3218-4689-b203-14d930485d8d	d735732c-5951-45e6-bb16-7668b8a95925	SPORTS NUTRITION PROGRAM - 1 Year	\N	100000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+8e171123-d9b7-4f81-bd93-92287e8b61f8	d735732c-5951-45e6-bb16-7668b8a95925	SPORTS NUTRITION PROGRAM - 8 WEEKS	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+f1695094-135a-4072-b82a-2987abdafeb7	d735732c-5951-45e6-bb16-7668b8a95925	SPORTS SPECIALIZED PHYSIOTHERAPY	\N	2000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+8a295ccb-cd3f-44e2-8dca-c4e66e7ca156	d735732c-5951-45e6-bb16-7668b8a95925	STRENGTH AND CONDITIONING (1 Month)	\N	15000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+8df4e47a-baaa-40a7-b9d4-ec62c68d3e64	d735732c-5951-45e6-bb16-7668b8a95925	STRENGTH AND CONDITIONING (1 Year)	\N	120000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+43feb767-facb-4fe6-98c0-ea318c1807ae	d735732c-5951-45e6-bb16-7668b8a95925	STRENGTH AND CONDITIONING (3 Months)	\N	40000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+ae556bf5-2395-4e90-867f-4260c9be8cc5	d735732c-5951-45e6-bb16-7668b8a95925	STRENGTH AND CONDITIONING (6 Months)	\N	70000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+8f3ec80f-75cb-4206-93bd-2906ed9cc8f6	d735732c-5951-45e6-bb16-7668b8a95925	STRENGTH AND CONDITIONING (Regular)	\N	2000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+52423ff4-dd2c-4a37-9bbc-5e590951d9e9	d735732c-5951-45e6-bb16-7668b8a95925	SUPER LOOP BAND BLUE	\N	4500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+e2cd2427-ca90-4123-bdde-edbd7e3432c8	d735732c-5951-45e6-bb16-7668b8a95925	SUPER LOOP BAND ORANGE	\N	2500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+39678c87-61cc-4f25-a390-67c89c9f32bf	d735732c-5951-45e6-bb16-7668b8a95925	SUPER LOOP BAND RED	\N	4000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+728dd1c3-aa80-4d96-bd6c-6a3a32e60c0b	d735732c-5951-45e6-bb16-7668b8a95925	TAPING (Rigid / Kinesio Tape)	\N	1500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+7544085a-2b80-416a-986c-acfca6c004bf	d735732c-5951-45e6-bb16-7668b8a95925	THERA BAND  BLUE	\N	550	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+eef0df4e-3e6a-4a8c-b96e-a24b49422f4c	d735732c-5951-45e6-bb16-7668b8a95925	THERA BAND  GREEN	\N	500	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+618a7714-42b6-4774-aebe-5dc30f227509	d735732c-5951-45e6-bb16-7668b8a95925	THERA TUBE BLACK	\N	1100	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+1e69a0be-53fc-4b91-b976-f26c4968f58a	d735732c-5951-45e6-bb16-7668b8a95925	THERA TUBE BLUE	\N	1000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+6bada1ae-97ca-47aa-a5de-338bcf4be1f9	d735732c-5951-45e6-bb16-7668b8a95925	THERA TUBE GREEN	\N	1000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+855e1b37-463d-4797-86d1-a5d1ee7909d4	d735732c-5951-45e6-bb16-7668b8a95925	THERA TUBE YELLOW	\N	900	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+f1dc80b1-5257-4031-892c-3487b0e7aa86	d735732c-5951-45e6-bb16-7668b8a95925	UNDER WRAP	\N	450	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+3d3dac3f-91a2-4c78-b6ae-1dd4ee084b10	d735732c-5951-45e6-bb16-7668b8a95925	VO2 TESTING (METABOLIC CART)	\N	3000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+3eba0edd-50d1-4130-baa7-e588f32060f2	d735732c-5951-45e6-bb16-7668b8a95925	WRIST TAPING	\N	300	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+8249970b-9270-4864-ac9d-813316543028	d735732c-5951-45e6-bb16-7668b8a95925	YOUNG ATHLETES HEALTH PERFORMANCE  & ASSESSMENT PROGRAM	\N	3000	\N	2026-05-13 10:10:25.048674+00	2026-05-13 10:10:25.048674+00
+\.
+
+
+--
+-- Data for Name: packageservices; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.packageservices (id, package_id, service_id, sessions_included) FROM stdin;
+b3dabbd4-b5c4-42ab-a93d-6a2253584a95	458f40db-18b3-49ce-a438-d310370503b8	82c3671e-b089-44d7-a7c6-9a944eb16b9a	1
+12714fc6-8e68-433c-976a-c854c66aae2d	7e3865a8-e032-46b4-a6a5-39ca5bec4104	82c3671e-b089-44d7-a7c6-9a944eb16b9a	1
+0f48a742-575c-442c-9ff2-ab2056583284	a6d695b7-81ad-45d1-a69c-8428eaf3482c	82c3671e-b089-44d7-a7c6-9a944eb16b9a	1
+816ac29c-d5f7-46d4-83c6-2b3866ba42a9	77ef52e7-0538-4ba3-94aa-a015f39ffdfc	9da5a8de-b923-4f59-a462-14f3c878d005	1
+e40b9b6c-ee80-4646-8957-28861e171254	1530ed03-4446-479e-998a-bd06063383e1	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	1
+516b0266-92cc-4617-8ed4-7acee6f609a6	eb2ae758-8ef8-43f0-98d7-eae7b8aaa6a1	2dffb483-df29-4461-9d5d-8dd86ab30339	96
+c4738089-45a5-4b14-a513-90313bc6ae38	22f4c593-012e-4dca-be67-8363ea8f19b3	2dffb483-df29-4461-9d5d-8dd86ab30339	192
+4686e09b-0822-4561-8ee8-d920e8faf4bd	f54cdde3-ff97-4ba2-a9b7-0e7ded7fa329	9f816a75-ebe2-48e1-a983-c55659f50930	1
+56ccd732-9060-4aae-88a9-82ff3d0c7445	b66dd457-dd34-4e78-ae96-feace9aebc64	9f816a75-ebe2-48e1-a983-c55659f50930	1
+7d888bdf-b345-4f1a-86cc-53ae29436f03	d09c9742-d050-49c9-9b6d-3d87b8de68a0	9f816a75-ebe2-48e1-a983-c55659f50930	1
+05eb5c01-1cb1-4ec6-a4c5-a6b987c339a2	28c8d98a-8e1e-4e24-955e-b2da23865985	2dffb483-df29-4461-9d5d-8dd86ab30339	8
+ed1c06a3-4b03-4b11-83c5-5d09766bebda	4c59ace0-7039-4b59-8ff8-0ab17f830e4d	2dffb483-df29-4461-9d5d-8dd86ab30339	8
+0831c6ae-60b6-4ee9-b512-54211314e1a5	6b337afc-963c-49e6-bbd9-77da497202fd	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	10
+e01d05b8-5142-49ae-9aed-2b47d3ce2a09	124528c8-3d7e-4e3f-bab5-2f7d104e5773	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	5
+99475586-aa76-4524-ad22-7b2495fc2553	3d8812c3-c9f9-47db-847e-fd6dc5ddeb21	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	10
+e1642499-faa2-458a-8c9b-36c167932bda	d7dfd7cb-757b-451c-bd31-ad5533e3d1f0	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	5
+2f555172-774b-47a6-9c4a-09655ea212ec	5bb7e360-2ab0-4b10-b3c3-643ed83abc3f	9f816a75-ebe2-48e1-a983-c55659f50930	1
+03bef186-4ee8-410f-883e-5b0d349f02b8	bd5ba0dd-f4a5-461b-b6fb-c818be74384b	9f816a75-ebe2-48e1-a983-c55659f50930	1
+8f071dfd-b6c3-41b6-abc8-4de1d1a6e7ac	f9784876-8bc2-4f49-9edb-ef81510df6c3	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	10
+95bf10cf-01e1-406f-9351-270300da2ace	4b9224c9-2613-4946-9937-a1f7e30ad25d	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	5
+a1ceffae-0c37-4d58-a99d-31cb2af61662	28d2c2f8-36cf-499b-94b2-598d2961f631	9f816a75-ebe2-48e1-a983-c55659f50930	1
+dd812a2c-62a7-45ef-a9d2-f79f51a90878	bc6ece84-8fc5-45d6-a6db-ce8af85131a8	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	12
+32748311-476f-42a6-b3f9-78ec2dae5d76	12a06d97-6560-4628-a587-b9f5ee285371	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	24
+33859ceb-c616-4863-983d-4a777c8995c3	aa4328e0-6693-4463-adbd-29fe4d6128a3	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	1
+1e8b0ab6-07e2-408a-8800-c912eca07229	055e2de8-aa5e-4287-9c63-90c786578b0d	9f816a75-ebe2-48e1-a983-c55659f50930	1
+a543f557-fc4e-47c6-b64f-8410c263e6cb	3c3c6d21-91c9-4cb5-b942-5a549e13b0bd	9f816a75-ebe2-48e1-a983-c55659f50930	1
+b523cee0-8d4e-465b-ab3c-f25ea100d361	51b6d741-6dc4-48bf-a839-1f2e32e9c3bd	9f816a75-ebe2-48e1-a983-c55659f50930	1
+4610ea05-82e3-4a4b-9a43-646c6510c7b0	fb038aa3-d1d4-4a3b-92c2-01ecdaefeee4	9f816a75-ebe2-48e1-a983-c55659f50930	1
+51d0e80d-2227-45d5-97e6-04a4e4c5742d	f0084af4-4f92-47d8-b4be-05743fca7bf1	9f816a75-ebe2-48e1-a983-c55659f50930	1
+1d1019e8-1856-403a-9048-7460a704ef8f	c74d3600-3e83-4707-bc81-500ea9cf71a7	2dffb483-df29-4461-9d5d-8dd86ab30339	12
+5656f1ed-6d4a-451c-b3b0-0b1306524e58	133fbbd4-e0c8-451d-a6c7-a7bffd96781d	2dffb483-df29-4461-9d5d-8dd86ab30339	96
+d5531ddc-7515-48d0-8bed-4749319a73ed	e2d2a289-39f8-449f-85c5-75ae0db07c97	2dffb483-df29-4461-9d5d-8dd86ab30339	192
+efb782c6-68da-4915-9520-3b1e2b4e0f9d	fbafe001-ccca-453b-8634-4c763cabe095	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	12
+d2a0f666-5d42-469a-87de-c8fd7d0b0bd8	fbafe001-ccca-453b-8634-4c763cabe095	2dffb483-df29-4461-9d5d-8dd86ab30339	8
+2e58cd6a-d3dc-47f2-9bbe-0c4ad76943c1	fbafe001-ccca-453b-8634-4c763cabe095	f1fe2574-ea14-40c8-ae17-ebb1277b00b8	1
+bbe48aed-ded5-48cb-8ee9-a84540773832	fbafe001-ccca-453b-8634-4c763cabe095	2225c71e-8a92-4313-a8c6-46364fe49979	1
+361ddf9e-29ea-4e15-898e-9e4381c41929	60651b3c-897f-4243-8c53-219cf613a3f9	9f816a75-ebe2-48e1-a983-c55659f50930	1
+cf69c995-bdee-446b-b492-ac6b1c02401f	7094521e-d85c-4b53-8a6d-6ff19d02daed	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	1
+88f3382e-71a0-4c47-8476-93a89ea3a12f	fc40a443-8d23-43f5-bde9-3d052343a409	9f816a75-ebe2-48e1-a983-c55659f50930	1
+324819be-a4c5-41fd-84f3-8e295e573ade	2621b6db-58b3-4ba2-b0f5-75afaebb6de1	9f816a75-ebe2-48e1-a983-c55659f50930	1
+f9419d20-28f3-4de8-b5a5-c27a9e4eda1c	77d9432b-29fe-46b0-8729-ee62fbbefb68	9f816a75-ebe2-48e1-a983-c55659f50930	1
+bbc01aba-20e8-4ced-985f-36857989f128	0a136418-99d9-4fe4-b789-b4feb39a854b	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	10
+afc68baa-5bee-47ca-b12a-fe117b3a2d73	d4a57887-2b14-4c1d-85b0-f9c618861be9	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	5
+1afcdbfa-c7ca-4cd5-a881-c2fe724e8c7d	875fe359-634a-4891-ad54-04e0c38abe09	9f816a75-ebe2-48e1-a983-c55659f50930	1
+4abb4706-e1ef-4bb3-b705-da1414d8e127	7291d989-95c4-44c5-99b7-3e52be703bdd	9f816a75-ebe2-48e1-a983-c55659f50930	1
+f4a6c808-738c-49c7-ba1f-4646cbd936f6	32324f9f-3496-49e4-9ac7-6c2af9d8aef1	9f816a75-ebe2-48e1-a983-c55659f50930	1
+f19cffc0-e142-4eb1-94a0-42485d026176	02ddc595-943e-4c2c-811c-2a40ee4dab8d	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	1
+34923503-22fa-48bf-ac32-00c72b834db7	814bf1d1-035f-407f-a40f-c88167175cdb	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	10
+fa50c9cc-c72b-4ef7-b70f-5f2659545fff	75a62267-8724-4f56-8ba7-8b8959004d1c	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	5
+b8165d56-a80b-43b4-a74c-921fdefbf203	f1695094-135a-4072-b82a-2987abdafeb7	9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	1
+ca954a95-a417-47cd-812b-02efc2f39f1c	8a295ccb-cd3f-44e2-8dca-c4e66e7ca156	2dffb483-df29-4461-9d5d-8dd86ab30339	12
+00c119c3-6266-4991-982c-61981c4aca9a	8df4e47a-baaa-40a7-b9d4-ec62c68d3e64	2dffb483-df29-4461-9d5d-8dd86ab30339	144
+c194fe75-52eb-4685-86b6-048917a8f527	43feb767-facb-4fe6-98c0-ea318c1807ae	2dffb483-df29-4461-9d5d-8dd86ab30339	36
+1b62b721-6392-4cb6-90fb-ee019d0410f6	ae556bf5-2395-4e90-867f-4260c9be8cc5	2dffb483-df29-4461-9d5d-8dd86ab30339	72
+5bea3df3-e5cf-433f-95af-e36a03727788	8f3ec80f-75cb-4206-93bd-2906ed9cc8f6	2dffb483-df29-4461-9d5d-8dd86ab30339	12
+9394b845-ff20-48da-858b-43e14e7f308d	8249970b-9270-4864-ac9d-813316543028	9f816a75-ebe2-48e1-a983-c55659f50930	1
+\.
+
+
+--
+-- Data for Name: performance_assessments; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.performance_assessments (id, organization_id, athlete_id, category, test_name, metrics, recorded_by, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: physiosessiondetails; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.physiosessiondetails (id, session_id, injury_id, pain_score, modality_used, treatment_type, manual_therapy, exercise_given, range_of_motion, strength_progress, clinical_notes, next_plan, soreness_data, updated_at) FROM stdin;
+35984aa2-d3e4-4949-985a-635aa732957d	24eb701b-3f89-4656-8d76-7e104e14b776	\N	3	UST						Feeling sore muscles	Frequent follow-ups	["forearm_l_ant", "forearm_r_ant", "calf_l", "calf_r"]	2026-05-20 10:32:37.405211+00
+\.
+
+
+--
+-- Data for Name: profiles; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.profiles (id, first_name, last_name, organization_id, is_approved, uhid, ams_role, profession, created_at, avatar_url, mobile_no) FROM stdin;
+3b1a76ab-5272-437f-aa8a-9059e674200a	Super	Admin	d735732c-5951-45e6-bb16-7668b8a95925	t	\N	\N	\N	2026-05-12 12:34:34.89312+00	\N	\N
+fd35fa21-0837-4d8a-a722-90595356aaec	Sai Rupesh	Kavuturi	d735732c-5951-45e6-bb16-7668b8a95925	t	\N	\N	\N	2026-05-20 07:27:11.150749+00	\N	\N
+62970e9a-5030-4acb-9837-d170f3161667	Sandeep	S	d735732c-5951-45e6-bb16-7668b8a95925	t	\N	\N	Sports Physician	2026-05-20 08:55:00.741349+00	\N	\N
+\.
+
+
+--
+-- Data for Name: program_assignments; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.program_assignments (id, athlete_id, program_id, batch_id, start_date, status, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: questionnaires; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.questionnaires (id, organization_id, name, classification, questions, created_by, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: referralsources; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.referralsources (id, organization_id, name, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: refunds; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.refunds (id, organization_id, client_id, bill_id, amount, refund_mode, transaction_id, refund_proof_url, reason, notes, status, is_override, authorized_by, is_entitlement_reversed, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: rehab_progress; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.rehab_progress (id, injury_id, status, notes, metrics, recorded_by, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: report_templates; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.report_templates (id, organization_id, name, file_path, description, created_by, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: scientific_resources; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.scientific_resources (id, organization_id, athlete_id, title, category, type, description, url, thumbnail_url, tags, is_public, created_by, created_at, updated_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: services; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.services (id, organization_id, name, category, is_active, created_at) FROM stdin;
+82c3671e-b089-44d7-a7c6-9a944eb16b9a	d735732c-5951-45e6-bb16-7668b8a95925	Active Recovery Training	General	t	2026-05-13 10:10:25.048674+00
+9da5a8de-b923-4f59-a462-14f3c878d005	d735732c-5951-45e6-bb16-7668b8a95925	Lab Services	General	t	2026-05-13 10:10:25.048674+00
+9a74b3e0-5a4b-4cc3-8dfa-5ebd4523f25f	d735732c-5951-45e6-bb16-7668b8a95925	Physiotherapy	General	t	2026-05-13 10:10:25.048674+00
+2dffb483-df29-4461-9d5d-8dd86ab30339	d735732c-5951-45e6-bb16-7668b8a95925	Strength & Conditioning	General	t	2026-05-13 10:10:25.048674+00
+9f816a75-ebe2-48e1-a983-c55659f50930	d735732c-5951-45e6-bb16-7668b8a95925	Assessment	General	t	2026-05-13 10:10:25.048674+00
+f1fe2574-ea14-40c8-ae17-ebb1277b00b8	d735732c-5951-45e6-bb16-7668b8a95925	Nutrition Consultation	General	t	2026-05-13 10:10:25.048674+00
+2225c71e-8a92-4313-a8c6-46364fe49979	d735732c-5951-45e6-bb16-7668b8a95925	Consultation	General	t	2026-05-13 10:10:25.048674+00
+\.
+
+
+--
+-- Data for Name: sessions; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.sessions (id, organization_id, client_id, therapist_id, scientist_id, entitlement_id, service_id, service_type, session_mode, scheduled_start, scheduled_end, actual_start, actual_end, status, cancellation_reason, is_unentitled, created_by, created_at, updated_at, preference_type, is_flexible_routing) FROM stdin;
+24eb701b-3f89-4656-8d76-7e104e14b776	d735732c-5951-45e6-bb16-7668b8a95925	a5ba9385-757c-4647-b02b-ec44df42425f	62970e9a-5030-4acb-9837-d170f3161667	\N	\N	2225c71e-8a92-4313-a8c6-46364fe49979	Consultation	Individual	2026-05-20 03:30:00+00	2026-05-20 04:30:00+00	2026-05-20 10:32:37.405211+00	2026-05-20 10:32:37.405211+00	Completed	\N	t	fd35fa21-0837-4d8a-a722-90595356aaec	2026-05-20 10:06:03.974654+00	2026-05-20 10:32:37.405211+00	Flexible	t
+\.
+
+
+--
+-- Data for Name: subscription_logs; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.subscription_logs (id, organization_id, subscription_id, event, details, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: subscriptions; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.subscriptions (id, organization_id, client_id, package_id, status, current_period_start, current_period_end, billing_cycle, auto_pay, next_billing_date, grace_period_end, cancel_at_period_end, created_at, updated_at, dunning_step, last_dunning_at, last_billing_date) FROM stdin;
+\.
+
+
+--
+-- Data for Name: trainingprograms; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.trainingprograms (id, organization_id, name, description, scientist_id, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: uhidsequences; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.uhidsequences (id, organization_id, year_month, last_serial) FROM stdin;
+cd94d5be-ce10-41a1-961b-59b74d066739	d735732c-5951-45e6-bb16-7668b8a95925	0526	2
+\.
+
+
+--
+-- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.users (id, email, password_hash, role, created_at) FROM stdin;
+fd35fa21-0837-4d8a-a722-90595356aaec	saikavuturi24@gmail.com	$2b$10$NUXqyUd3Zb89kZtXiTxc5.n12KI90BKqjdNtNS2PUjfiphr0IuzP2	admin	2026-05-20 07:27:11.144314+00
+62970e9a-5030-4acb-9837-d170f3161667	sandeeps@ishpo.com	$2b$10$mOqhXvbA1Op6F0f/LVOOw.e1i24QsnFE7.cC3WRlxWB8QeJLD7kOi	sports_physician	2026-05-20 08:55:00.736385+00
+3b1a76ab-5272-437f-aa8a-9059e674200a	admin@ishpo.local	$2b$10$lS0RYJ7zFjeKQr5bPJObaeqN4n1L3IHUyfipLDKRlmNPH5kjhJrlS	super_admin	2026-05-12 12:34:34.885254+00
+\.
+
+
+--
+-- Data for Name: waitlist; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.waitlist (id, organization_id, client_id, therapist_id, service_id, preferred_date, preferred_time_slot, preference_type, status, created_at, updated_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: wellness_logs; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.wellness_logs (id, organization_id, athlete_id, sleep_score, stress_level, soreness_level, fatigue_level, soreness_data, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: workoutdays; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.workoutdays (id, program_id, organization_id, title, display_order, created_at) FROM stdin;
+\.
+
+
+--
+-- Data for Name: workoutitems; Type: TABLE DATA; Schema: public; Owner: skavuturi
+--
+
+COPY public.workoutitems (id, workout_day_id, item_type, display_order, created_at) FROM stdin;
+\.
+
+
+--
+-- Name: athlete_item_logs athlete_item_logs_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_item_logs
+    ADD CONSTRAINT athlete_item_logs_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: athlete_workout_completions athlete_workout_completions_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_workout_completions
+    ADD CONSTRAINT athlete_workout_completions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: authsessions authsessions_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.authsessions
+    ADD CONSTRAINT authsessions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: availabilityexceptions availabilityexceptions_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.availabilityexceptions
+    ADD CONSTRAINT availabilityexceptions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: billitems billitems_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.billitems
+    ADD CONSTRAINT billitems_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: billpayments billpayments_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.billpayments
+    ADD CONSTRAINT billpayments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bills bills_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bills
+    ADD CONSTRAINT bills_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bulk_assignments bulk_assignments_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bulk_assignments
+    ADD CONSTRAINT bulk_assignments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: client_group_members client_group_members_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_group_members
+    ADD CONSTRAINT client_group_members_pkey PRIMARY KEY (group_id, client_id);
+
+
+--
+-- Name: client_groups client_groups_organization_id_name_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_groups
+    ADD CONSTRAINT client_groups_organization_id_name_key UNIQUE (organization_id, name);
+
+
+--
+-- Name: client_groups client_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_groups
+    ADD CONSTRAINT client_groups_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: clientadminnotes clientadminnotes_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientadminnotes
+    ADD CONSTRAINT clientadminnotes_pkey PRIMARY KEY (client_id);
+
+
+--
+-- Name: clientdocuments clientdocuments_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientdocuments
+    ADD CONSTRAINT clientdocuments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: cliententitlements cliententitlements_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.cliententitlements
+    ADD CONSTRAINT cliententitlements_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: clientorganizations clientorganizations_organization_id_name_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientorganizations
+    ADD CONSTRAINT clientorganizations_organization_id_name_key UNIQUE (organization_id, name);
+
+
+--
+-- Name: clientorganizations clientorganizations_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientorganizations
+    ADD CONSTRAINT clientorganizations_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: clients clients_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: clients clients_uhid_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_uhid_key UNIQUE (uhid);
+
+
+--
+-- Name: consultant_services consultant_services_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultant_services
+    ADD CONSTRAINT consultant_services_pkey PRIMARY KEY (consultant_id, service_id);
+
+
+--
+-- Name: consultantavailability consultantavailability_consultant_id_day_of_week_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultantavailability
+    ADD CONSTRAINT consultantavailability_consultant_id_day_of_week_key UNIQUE (consultant_id, day_of_week);
+
+
+--
+-- Name: consultantavailability consultantavailability_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultantavailability
+    ADD CONSTRAINT consultantavailability_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: emergency_alerts emergency_alerts_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.emergency_alerts
+    ADD CONSTRAINT emergency_alerts_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: enquiries enquiries_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.enquiries
+    ADD CONSTRAINT enquiries_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: enquiryinteractions enquiryinteractions_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.enquiryinteractions
+    ADD CONSTRAINT enquiryinteractions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: exercises exercises_organization_id_name_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.exercises
+    ADD CONSTRAINT exercises_organization_id_name_key UNIQUE (organization_id, name);
+
+
+--
+-- Name: exercises exercises_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.exercises
+    ADD CONSTRAINT exercises_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: form_responses form_responses_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.form_responses
+    ADD CONSTRAINT form_responses_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: group_attendance group_attendance_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.group_attendance
+    ADD CONSTRAINT group_attendance_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: group_attendance group_attendance_session_id_client_id_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.group_attendance
+    ADD CONSTRAINT group_attendance_session_id_client_id_key UNIQUE (session_id, client_id);
+
+
+--
+-- Name: hr_employees hr_employees_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hr_employees
+    ADD CONSTRAINT hr_employees_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: hr_employees hr_employees_profile_id_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hr_employees
+    ADD CONSTRAINT hr_employees_profile_id_key UNIQUE (profile_id);
+
+
+--
+-- Name: hr_jobs hr_jobs_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hr_jobs
+    ADD CONSTRAINT hr_jobs_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: hrattendancelogs hrattendancelogs_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hrattendancelogs
+    ADD CONSTRAINT hrattendancelogs_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: hrleaves hrleaves_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hrleaves
+    ADD CONSTRAINT hrleaves_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: injuries injuries_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.injuries
+    ADD CONSTRAINT injuries_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: injury_master_data injury_master_data_organization_id_region_injury_type_diagn_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.injury_master_data
+    ADD CONSTRAINT injury_master_data_organization_id_region_injury_type_diagn_key UNIQUE (organization_id, region, injury_type, diagnosis);
+
+
+--
+-- Name: injury_master_data injury_master_data_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.injury_master_data
+    ADD CONSTRAINT injury_master_data_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: liftitems liftitems_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.liftitems
+    ADD CONSTRAINT liftitems_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: locations locations_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.locations
+    ADD CONSTRAINT locations_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: max_pr_records max_pr_records_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.max_pr_records
+    ADD CONSTRAINT max_pr_records_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: notification_reads notification_reads_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.notification_reads
+    ADD CONSTRAINT notification_reads_pkey PRIMARY KEY (notification_id, user_id);
+
+
+--
+-- Name: notifications notifications_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT notifications_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: organizations organizations_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.organizations
+    ADD CONSTRAINT organizations_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: packages packages_organization_id_name_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.packages
+    ADD CONSTRAINT packages_organization_id_name_key UNIQUE (organization_id, name);
+
+
+--
+-- Name: packages packages_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.packages
+    ADD CONSTRAINT packages_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: packageservices packageservices_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.packageservices
+    ADD CONSTRAINT packageservices_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: performance_assessments performance_assessments_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.performance_assessments
+    ADD CONSTRAINT performance_assessments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: physiosessiondetails physiosessiondetails_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.physiosessiondetails
+    ADD CONSTRAINT physiosessiondetails_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: physiosessiondetails physiosessiondetails_session_id_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.physiosessiondetails
+    ADD CONSTRAINT physiosessiondetails_session_id_key UNIQUE (session_id);
+
+
+--
+-- Name: profiles profiles_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.profiles
+    ADD CONSTRAINT profiles_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: program_assignments program_assignments_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.program_assignments
+    ADD CONSTRAINT program_assignments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: questionnaires questionnaires_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.questionnaires
+    ADD CONSTRAINT questionnaires_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: referralsources referralsources_organization_id_name_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.referralsources
+    ADD CONSTRAINT referralsources_organization_id_name_key UNIQUE (organization_id, name);
+
+
+--
+-- Name: referralsources referralsources_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.referralsources
+    ADD CONSTRAINT referralsources_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: refunds refunds_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.refunds
+    ADD CONSTRAINT refunds_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: rehab_progress rehab_progress_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.rehab_progress
+    ADD CONSTRAINT rehab_progress_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: report_templates report_templates_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.report_templates
+    ADD CONSTRAINT report_templates_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: scientific_resources scientific_resources_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.scientific_resources
+    ADD CONSTRAINT scientific_resources_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: services services_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.services
+    ADD CONSTRAINT services_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sessions sessions_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: subscription_logs subscription_logs_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.subscription_logs
+    ADD CONSTRAINT subscription_logs_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: subscriptions subscriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.subscriptions
+    ADD CONSTRAINT subscriptions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: trainingprograms trainingprograms_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.trainingprograms
+    ADD CONSTRAINT trainingprograms_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: uhidsequences uhidsequences_organization_id_year_month_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.uhidsequences
+    ADD CONSTRAINT uhidsequences_organization_id_year_month_key UNIQUE (organization_id, year_month);
+
+
+--
+-- Name: uhidsequences uhidsequences_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.uhidsequences
+    ADD CONSTRAINT uhidsequences_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_email_key UNIQUE (email);
+
+
+--
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: waitlist waitlist_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.waitlist
+    ADD CONSTRAINT waitlist_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: wellness_logs wellness_logs_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.wellness_logs
+    ADD CONSTRAINT wellness_logs_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: workoutdays workoutdays_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.workoutdays
+    ADD CONSTRAINT workoutdays_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: workoutitems workoutitems_pkey; Type: CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.workoutitems
+    ADD CONSTRAINT workoutitems_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: athlete_item_logs athlete_item_logs_athlete_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_item_logs
+    ADD CONSTRAINT athlete_item_logs_athlete_id_fkey FOREIGN KEY (athlete_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: athlete_item_logs athlete_item_logs_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_item_logs
+    ADD CONSTRAINT athlete_item_logs_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: athlete_item_logs athlete_item_logs_workout_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_item_logs
+    ADD CONSTRAINT athlete_item_logs_workout_item_id_fkey FOREIGN KEY (workout_item_id) REFERENCES public.workoutitems(id) ON DELETE CASCADE;
+
+
+--
+-- Name: athlete_workout_completions athlete_workout_completions_athlete_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_workout_completions
+    ADD CONSTRAINT athlete_workout_completions_athlete_id_fkey FOREIGN KEY (athlete_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: athlete_workout_completions athlete_workout_completions_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_workout_completions
+    ADD CONSTRAINT athlete_workout_completions_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: athlete_workout_completions athlete_workout_completions_workout_day_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.athlete_workout_completions
+    ADD CONSTRAINT athlete_workout_completions_workout_day_id_fkey FOREIGN KEY (workout_day_id) REFERENCES public.workoutdays(id) ON DELETE SET NULL;
+
+
+--
+-- Name: authsessions authsessions_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.authsessions
+    ADD CONSTRAINT authsessions_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: availabilityexceptions availabilityexceptions_consultant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.availabilityexceptions
+    ADD CONSTRAINT availabilityexceptions_consultant_id_fkey FOREIGN KEY (consultant_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: availabilityexceptions availabilityexceptions_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.availabilityexceptions
+    ADD CONSTRAINT availabilityexceptions_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: billitems billitems_bill_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.billitems
+    ADD CONSTRAINT billitems_bill_id_fkey FOREIGN KEY (bill_id) REFERENCES public.bills(id) ON DELETE CASCADE;
+
+
+--
+-- Name: billitems billitems_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.billitems
+    ADD CONSTRAINT billitems_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: billpayments billpayments_bill_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.billpayments
+    ADD CONSTRAINT billpayments_bill_id_fkey FOREIGN KEY (bill_id) REFERENCES public.bills(id) ON DELETE CASCADE;
+
+
+--
+-- Name: billpayments billpayments_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.billpayments
+    ADD CONSTRAINT billpayments_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: billpayments billpayments_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.billpayments
+    ADD CONSTRAINT billpayments_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bills bills_billed_by_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bills
+    ADD CONSTRAINT bills_billed_by_id_fkey FOREIGN KEY (billed_by_id) REFERENCES public.users(id);
+
+
+--
+-- Name: bills bills_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bills
+    ADD CONSTRAINT bills_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bills bills_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bills
+    ADD CONSTRAINT bills_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bills bills_subscription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bills
+    ADD CONSTRAINT bills_subscription_id_fkey FOREIGN KEY (subscription_id) REFERENCES public.subscriptions(id) ON DELETE SET NULL;
+
+
+--
+-- Name: bulk_assignments bulk_assignments_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bulk_assignments
+    ADD CONSTRAINT bulk_assignments_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bulk_assignments bulk_assignments_specialist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.bulk_assignments
+    ADD CONSTRAINT bulk_assignments_specialist_id_fkey FOREIGN KEY (specialist_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: client_group_members client_group_members_added_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_group_members
+    ADD CONSTRAINT client_group_members_added_by_fkey FOREIGN KEY (added_by) REFERENCES public.users(id);
+
+
+--
+-- Name: client_group_members client_group_members_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_group_members
+    ADD CONSTRAINT client_group_members_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: client_group_members client_group_members_group_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_group_members
+    ADD CONSTRAINT client_group_members_group_id_fkey FOREIGN KEY (group_id) REFERENCES public.client_groups(id) ON DELETE CASCADE;
+
+
+--
+-- Name: client_groups client_groups_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_groups
+    ADD CONSTRAINT client_groups_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: client_groups client_groups_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.client_groups
+    ADD CONSTRAINT client_groups_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: clientadminnotes clientadminnotes_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientadminnotes
+    ADD CONSTRAINT clientadminnotes_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: clientadminnotes clientadminnotes_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientadminnotes
+    ADD CONSTRAINT clientadminnotes_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- Name: clientdocuments clientdocuments_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientdocuments
+    ADD CONSTRAINT clientdocuments_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: clientdocuments clientdocuments_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientdocuments
+    ADD CONSTRAINT clientdocuments_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: clientdocuments clientdocuments_uploaded_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientdocuments
+    ADD CONSTRAINT clientdocuments_uploaded_by_fkey FOREIGN KEY (uploaded_by) REFERENCES public.users(id);
+
+
+--
+-- Name: cliententitlements cliententitlements_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.cliententitlements
+    ADD CONSTRAINT cliententitlements_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: cliententitlements cliententitlements_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.cliententitlements
+    ADD CONSTRAINT cliententitlements_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: cliententitlements cliententitlements_package_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.cliententitlements
+    ADD CONSTRAINT cliententitlements_package_id_fkey FOREIGN KEY (package_id) REFERENCES public.packages(id) ON DELETE SET NULL;
+
+
+--
+-- Name: cliententitlements cliententitlements_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.cliententitlements
+    ADD CONSTRAINT cliententitlements_service_id_fkey FOREIGN KEY (service_id) REFERENCES public.services(id) ON DELETE SET NULL;
+
+
+--
+-- Name: clientorganizations clientorganizations_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clientorganizations
+    ADD CONSTRAINT clientorganizations_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: clients clients_assigned_consultant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_assigned_consultant_id_fkey FOREIGN KEY (assigned_consultant_id) REFERENCES public.users(id);
+
+
+--
+-- Name: clients clients_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: clients clients_location_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_location_id_fkey FOREIGN KEY (location_id) REFERENCES public.locations(id);
+
+
+--
+-- Name: clients clients_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: clients clients_profile_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE SET NULL;
+
+
+--
+-- Name: consultant_services consultant_services_consultant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultant_services
+    ADD CONSTRAINT consultant_services_consultant_id_fkey FOREIGN KEY (consultant_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: consultant_services consultant_services_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultant_services
+    ADD CONSTRAINT consultant_services_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: consultant_services consultant_services_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultant_services
+    ADD CONSTRAINT consultant_services_service_id_fkey FOREIGN KEY (service_id) REFERENCES public.services(id) ON DELETE CASCADE;
+
+
+--
+-- Name: consultantavailability consultantavailability_consultant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultantavailability
+    ADD CONSTRAINT consultantavailability_consultant_id_fkey FOREIGN KEY (consultant_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: consultantavailability consultantavailability_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.consultantavailability
+    ADD CONSTRAINT consultantavailability_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: emergency_alerts emergency_alerts_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.emergency_alerts
+    ADD CONSTRAINT emergency_alerts_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: emergency_alerts emergency_alerts_staff_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.emergency_alerts
+    ADD CONSTRAINT emergency_alerts_staff_id_fkey FOREIGN KEY (staff_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: enquiries enquiries_linked_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.enquiries
+    ADD CONSTRAINT enquiries_linked_client_id_fkey FOREIGN KEY (linked_client_id) REFERENCES public.clients(id) ON DELETE SET NULL;
+
+
+--
+-- Name: enquiries enquiries_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.enquiries
+    ADD CONSTRAINT enquiries_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: enquiryinteractions enquiryinteractions_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.enquiryinteractions
+    ADD CONSTRAINT enquiryinteractions_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: enquiryinteractions enquiryinteractions_enquiry_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.enquiryinteractions
+    ADD CONSTRAINT enquiryinteractions_enquiry_id_fkey FOREIGN KEY (enquiry_id) REFERENCES public.enquiries(id) ON DELETE CASCADE;
+
+
+--
+-- Name: exercises exercises_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.exercises
+    ADD CONSTRAINT exercises_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: form_responses form_responses_bulk_assignment_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.form_responses
+    ADD CONSTRAINT form_responses_bulk_assignment_id_fkey FOREIGN KEY (bulk_assignment_id) REFERENCES public.bulk_assignments(id) ON DELETE SET NULL;
+
+
+--
+-- Name: form_responses form_responses_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.form_responses
+    ADD CONSTRAINT form_responses_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: form_responses form_responses_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.form_responses
+    ADD CONSTRAINT form_responses_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: form_responses form_responses_specialist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.form_responses
+    ADD CONSTRAINT form_responses_specialist_id_fkey FOREIGN KEY (specialist_id) REFERENCES public.profiles(id) ON DELETE SET NULL;
+
+
+--
+-- Name: group_attendance group_attendance_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.group_attendance
+    ADD CONSTRAINT group_attendance_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: group_attendance group_attendance_session_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.group_attendance
+    ADD CONSTRAINT group_attendance_session_id_fkey FOREIGN KEY (session_id) REFERENCES public.sessions(id) ON DELETE CASCADE;
+
+
+--
+-- Name: hr_employees hr_employees_job_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hr_employees
+    ADD CONSTRAINT hr_employees_job_id_fkey FOREIGN KEY (job_id) REFERENCES public.hr_jobs(id) ON DELETE SET NULL;
+
+
+--
+-- Name: hr_employees hr_employees_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hr_employees
+    ADD CONSTRAINT hr_employees_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: hr_employees hr_employees_profile_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hr_employees
+    ADD CONSTRAINT hr_employees_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: hr_jobs hr_jobs_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hr_jobs
+    ADD CONSTRAINT hr_jobs_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: hrattendancelogs hrattendancelogs_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hrattendancelogs
+    ADD CONSTRAINT hrattendancelogs_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: hrattendancelogs hrattendancelogs_profile_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hrattendancelogs
+    ADD CONSTRAINT hrattendancelogs_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: hrleaves hrleaves_approved_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hrleaves
+    ADD CONSTRAINT hrleaves_approved_by_fkey FOREIGN KEY (approved_by) REFERENCES public.profiles(id);
+
+
+--
+-- Name: hrleaves hrleaves_employee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hrleaves
+    ADD CONSTRAINT hrleaves_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES public.profiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: hrleaves hrleaves_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.hrleaves
+    ADD CONSTRAINT hrleaves_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: injuries injuries_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.injuries
+    ADD CONSTRAINT injuries_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: injuries injuries_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.injuries
+    ADD CONSTRAINT injuries_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: injury_master_data injury_master_data_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.injury_master_data
+    ADD CONSTRAINT injury_master_data_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: liftitems liftitems_exercise_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.liftitems
+    ADD CONSTRAINT liftitems_exercise_id_fkey FOREIGN KEY (exercise_id) REFERENCES public.exercises(id) ON DELETE CASCADE;
+
+
+--
+-- Name: liftitems liftitems_workout_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.liftitems
+    ADD CONSTRAINT liftitems_workout_item_id_fkey FOREIGN KEY (workout_item_id) REFERENCES public.workoutitems(id) ON DELETE CASCADE;
+
+
+--
+-- Name: locations locations_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.locations
+    ADD CONSTRAINT locations_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: max_pr_records max_pr_records_athlete_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.max_pr_records
+    ADD CONSTRAINT max_pr_records_athlete_id_fkey FOREIGN KEY (athlete_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: max_pr_records max_pr_records_exercise_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.max_pr_records
+    ADD CONSTRAINT max_pr_records_exercise_id_fkey FOREIGN KEY (exercise_id) REFERENCES public.exercises(id) ON DELETE CASCADE;
+
+
+--
+-- Name: notification_reads notification_reads_notification_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.notification_reads
+    ADD CONSTRAINT notification_reads_notification_id_fkey FOREIGN KEY (notification_id) REFERENCES public.notifications(id) ON DELETE CASCADE;
+
+
+--
+-- Name: notification_reads notification_reads_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.notification_reads
+    ADD CONSTRAINT notification_reads_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: notifications notifications_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT notifications_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: notifications notifications_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT notifications_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: packages packages_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.packages
+    ADD CONSTRAINT packages_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: packageservices packageservices_package_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.packageservices
+    ADD CONSTRAINT packageservices_package_id_fkey FOREIGN KEY (package_id) REFERENCES public.packages(id) ON DELETE CASCADE;
+
+
+--
+-- Name: packageservices packageservices_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.packageservices
+    ADD CONSTRAINT packageservices_service_id_fkey FOREIGN KEY (service_id) REFERENCES public.services(id) ON DELETE CASCADE;
+
+
+--
+-- Name: performance_assessments performance_assessments_athlete_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.performance_assessments
+    ADD CONSTRAINT performance_assessments_athlete_id_fkey FOREIGN KEY (athlete_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: performance_assessments performance_assessments_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.performance_assessments
+    ADD CONSTRAINT performance_assessments_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: performance_assessments performance_assessments_recorded_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.performance_assessments
+    ADD CONSTRAINT performance_assessments_recorded_by_fkey FOREIGN KEY (recorded_by) REFERENCES public.profiles(id) ON DELETE SET NULL;
+
+
+--
+-- Name: physiosessiondetails physiosessiondetails_session_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.physiosessiondetails
+    ADD CONSTRAINT physiosessiondetails_session_id_fkey FOREIGN KEY (session_id) REFERENCES public.sessions(id) ON DELETE CASCADE;
+
+
+--
+-- Name: profiles profiles_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.profiles
+    ADD CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: profiles profiles_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.profiles
+    ADD CONSTRAINT profiles_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL;
+
+
+--
+-- Name: program_assignments program_assignments_athlete_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.program_assignments
+    ADD CONSTRAINT program_assignments_athlete_id_fkey FOREIGN KEY (athlete_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: program_assignments program_assignments_program_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.program_assignments
+    ADD CONSTRAINT program_assignments_program_id_fkey FOREIGN KEY (program_id) REFERENCES public.trainingprograms(id) ON DELETE CASCADE;
+
+
+--
+-- Name: questionnaires questionnaires_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.questionnaires
+    ADD CONSTRAINT questionnaires_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: questionnaires questionnaires_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.questionnaires
+    ADD CONSTRAINT questionnaires_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: referralsources referralsources_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.referralsources
+    ADD CONSTRAINT referralsources_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: refunds refunds_bill_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.refunds
+    ADD CONSTRAINT refunds_bill_id_fkey FOREIGN KEY (bill_id) REFERENCES public.bills(id) ON DELETE CASCADE;
+
+
+--
+-- Name: refunds refunds_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.refunds
+    ADD CONSTRAINT refunds_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: refunds refunds_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.refunds
+    ADD CONSTRAINT refunds_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: rehab_progress rehab_progress_injury_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.rehab_progress
+    ADD CONSTRAINT rehab_progress_injury_id_fkey FOREIGN KEY (injury_id) REFERENCES public.injuries(id) ON DELETE CASCADE;
+
+
+--
+-- Name: rehab_progress rehab_progress_recorded_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.rehab_progress
+    ADD CONSTRAINT rehab_progress_recorded_by_fkey FOREIGN KEY (recorded_by) REFERENCES public.profiles(id);
+
+
+--
+-- Name: report_templates report_templates_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.report_templates
+    ADD CONSTRAINT report_templates_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: report_templates report_templates_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.report_templates
+    ADD CONSTRAINT report_templates_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: scientific_resources scientific_resources_athlete_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.scientific_resources
+    ADD CONSTRAINT scientific_resources_athlete_id_fkey FOREIGN KEY (athlete_id) REFERENCES public.clients(id) ON DELETE SET NULL;
+
+
+--
+-- Name: scientific_resources scientific_resources_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.scientific_resources
+    ADD CONSTRAINT scientific_resources_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: scientific_resources scientific_resources_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.scientific_resources
+    ADD CONSTRAINT scientific_resources_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: services services_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.services
+    ADD CONSTRAINT services_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: sessions sessions_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: sessions sessions_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: sessions sessions_entitlement_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_entitlement_id_fkey FOREIGN KEY (entitlement_id) REFERENCES public.cliententitlements(id) ON DELETE SET NULL;
+
+
+--
+-- Name: sessions sessions_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: sessions sessions_scientist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_scientist_id_fkey FOREIGN KEY (scientist_id) REFERENCES public.profiles(id) ON DELETE SET NULL;
+
+
+--
+-- Name: sessions sessions_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_service_id_fkey FOREIGN KEY (service_id) REFERENCES public.services(id) ON DELETE SET NULL;
+
+
+--
+-- Name: sessions sessions_therapist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_therapist_id_fkey FOREIGN KEY (therapist_id) REFERENCES public.profiles(id) ON DELETE SET NULL;
+
+
+--
+-- Name: subscription_logs subscription_logs_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.subscription_logs
+    ADD CONSTRAINT subscription_logs_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: subscription_logs subscription_logs_subscription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.subscription_logs
+    ADD CONSTRAINT subscription_logs_subscription_id_fkey FOREIGN KEY (subscription_id) REFERENCES public.subscriptions(id) ON DELETE CASCADE;
+
+
+--
+-- Name: subscriptions subscriptions_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.subscriptions
+    ADD CONSTRAINT subscriptions_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: subscriptions subscriptions_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.subscriptions
+    ADD CONSTRAINT subscriptions_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: subscriptions subscriptions_package_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.subscriptions
+    ADD CONSTRAINT subscriptions_package_id_fkey FOREIGN KEY (package_id) REFERENCES public.packages(id) ON DELETE CASCADE;
+
+
+--
+-- Name: trainingprograms trainingprograms_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.trainingprograms
+    ADD CONSTRAINT trainingprograms_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: trainingprograms trainingprograms_scientist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.trainingprograms
+    ADD CONSTRAINT trainingprograms_scientist_id_fkey FOREIGN KEY (scientist_id) REFERENCES public.profiles(id) ON DELETE SET NULL;
+
+
+--
+-- Name: uhidsequences uhidsequences_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.uhidsequences
+    ADD CONSTRAINT uhidsequences_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: waitlist waitlist_client_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.waitlist
+    ADD CONSTRAINT waitlist_client_id_fkey FOREIGN KEY (client_id) REFERENCES public.clients(id) ON DELETE CASCADE;
+
+
+--
+-- Name: waitlist waitlist_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.waitlist
+    ADD CONSTRAINT waitlist_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: waitlist waitlist_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.waitlist
+    ADD CONSTRAINT waitlist_service_id_fkey FOREIGN KEY (service_id) REFERENCES public.services(id) ON DELETE SET NULL;
+
+
+--
+-- Name: waitlist waitlist_therapist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.waitlist
+    ADD CONSTRAINT waitlist_therapist_id_fkey FOREIGN KEY (therapist_id) REFERENCES public.profiles(id) ON DELETE SET NULL;
+
+
+--
+-- Name: wellness_logs wellness_logs_athlete_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.wellness_logs
+    ADD CONSTRAINT wellness_logs_athlete_id_fkey FOREIGN KEY (athlete_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: wellness_logs wellness_logs_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.wellness_logs
+    ADD CONSTRAINT wellness_logs_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: workoutdays workoutdays_organization_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.workoutdays
+    ADD CONSTRAINT workoutdays_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE CASCADE;
+
+
+--
+-- Name: workoutdays workoutdays_program_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.workoutdays
+    ADD CONSTRAINT workoutdays_program_id_fkey FOREIGN KEY (program_id) REFERENCES public.trainingprograms(id) ON DELETE CASCADE;
+
+
+--
+-- Name: workoutitems workoutitems_workout_day_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: skavuturi
+--
+
+ALTER TABLE ONLY public.workoutitems
+    ADD CONSTRAINT workoutitems_workout_day_id_fkey FOREIGN KEY (workout_day_id) REFERENCES public.workoutdays(id) ON DELETE CASCADE;
+
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict XVkdWjIhrNfV4WkRO17mG2JpVKfcf19lEFBOvzsZiwpe5RjHssyd9F8Rpdg9sYK
+
