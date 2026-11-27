@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import fs from 'fs/promises';
 import crypto from 'crypto';
 import bcrypt from 'bcrypt';
+import dotenv from 'dotenv';
 import * as XLSX from 'xlsx';
 import { seedKnowledgeBase } from './knowledgeBaseSeed.js';
 
@@ -11,6 +12,8 @@ const { Pool } = pg;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {

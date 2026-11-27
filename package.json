@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "start": "vite preview --host 0.0.0.0 --port $PORT",
-    "build": "vite build",
+    "start": "node --max-old-space-size=384 server/server.js",
+    "build": "npm install --prefix server && prisma generate && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
