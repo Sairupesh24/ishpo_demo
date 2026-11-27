@@ -69,11 +69,11 @@ function optimizeBarrelImports(): Plugin {
       if (modified.includes("lucide-react")) {
         modified = modified.replace(/import\s*\{([^}]+)\}\s*from\s*['"]lucide-react['"];?/g, (_match, importsStr) => {
           const cleanStr = importsStr.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
-          const imports = cleanStr.split(",").map(s => s.trim()).filter(Boolean);
+          const imports = cleanStr.split(",").map((s: string) => s.trim()).filter(Boolean);
           const lines: string[] = [];
           const unmapped: string[] = [];
           for (const item of imports) {
-            const parts = item.split(/\s+as\s+/).map(s => s.trim());
+            const parts = item.split(/\s+as\s+/).map((s: string) => s.trim());
             const orig = parts[0];
             const alias = parts[1] || orig;
             const iconFile = lucideMap.get(orig);
@@ -95,11 +95,11 @@ function optimizeBarrelImports(): Plugin {
       if (modified.includes("date-fns")) {
         modified = modified.replace(/import\s*\{([^}]+)\}\s*from\s*['"]date-fns['"];?/g, (_match, importsStr) => {
           const cleanStr = importsStr.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
-          const imports = cleanStr.split(",").map(s => s.trim()).filter(Boolean);
+          const imports = cleanStr.split(",").map((s: string) => s.trim()).filter(Boolean);
           const lines: string[] = [];
           const unmapped: string[] = [];
           for (const item of imports) {
-            const parts = item.split(/\s+as\s+/).map(s => s.trim());
+            const parts = item.split(/\s+as\s+/).map((s: string) => s.trim());
             const orig = parts[0];
             const alias = parts[1] || orig;
             if (dateFnsExports.has(orig)) {
@@ -123,7 +123,7 @@ function optimizeBarrelImports(): Plugin {
 }
 
 // Prevent Node 22/24 ECONNRESET crashes on Windows when browser refreshes/aborts connections
-process.on("uncaughtException", (err: any) => {
+process.on("uncaughtException", (err: NodeJS.ErrnoException) => {
   if (err && (err.code === "ECONNRESET" || err.code === "ECONNABORTED" || err.code === "EPIPE")) {
     return;
   }
@@ -156,7 +156,7 @@ export default defineConfig(({ mode }) => ({
         target: 'http://localhost:3000',
         changeOrigin: true,
         configure: (proxy) => {
-          proxy.on('error', (err: any) => {
+          proxy.on('error', (err: NodeJS.ErrnoException) => {
             if (err && (err.code === 'ECONNRESET' || err.code === 'ECONNABORTED')) return;
           });
         },
@@ -165,7 +165,7 @@ export default defineConfig(({ mode }) => ({
         target: 'http://localhost:3000',
         changeOrigin: true,
         configure: (proxy) => {
-          proxy.on('error', (err: any) => {
+          proxy.on('error', (err: NodeJS.ErrnoException) => {
             if (err && (err.code === 'ECONNRESET' || err.code === 'ECONNABORTED')) return;
           });
         },
@@ -175,7 +175,7 @@ export default defineConfig(({ mode }) => ({
         ws: true,
         changeOrigin: true,
         configure: (proxy) => {
-          proxy.on('error', (err: any) => {
+          proxy.on('error', (err: NodeJS.ErrnoException) => {
             if (err && (err.code === 'ECONNRESET' || err.code === 'ECONNABORTED')) return;
           });
         },
